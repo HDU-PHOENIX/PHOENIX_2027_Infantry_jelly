@@ -1,0 +1,7 @@
+E:/rm1/active/jelly/PHOENIX_2027_Infantry_jelly/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Bsp/SPI/bsp_spi.c:18:16:Spi_Register	24	static
+E:/rm1/active/jelly/PHOENIX_2027_Infantry_jelly/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Bsp/SPI/bsp_spi.c:67:6:Spi_Transmit	24	static
+E:/rm1/active/jelly/PHOENIX_2027_Infantry_jelly/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Bsp/SPI/bsp_spi.c:95:6:Spi_Recv	16	static
+E:/rm1/active/jelly/PHOENIX_2027_Infantry_jelly/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Bsp/SPI/bsp_spi.c:120:6:Spi_TransRecv	32	static
+E:/rm1/active/jelly/PHOENIX_2027_Infantry_jelly/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Bsp/SPI/bsp_spi.c:163:6:Spi_SetMode	16	static
+E:/rm1/active/jelly/PHOENIX_2027_Infantry_jelly/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Bsp/SPI/bsp_spi.c:175:6:HAL_SPI_RxCpltCallback	32	static
+E:/rm1/active/jelly/PHOENIX_2027_Infantry_jelly/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Bsp/SPI/bsp_spi.c:193:6:HAL_SPI_TxRxCpltCallback	16	static
