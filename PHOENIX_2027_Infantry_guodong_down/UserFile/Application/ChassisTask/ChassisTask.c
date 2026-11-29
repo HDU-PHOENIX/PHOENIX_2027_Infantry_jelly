@@ -1,25 +1,52 @@
 //
-// Created by 朱泽超 on 2026/11/4.
+// Created by 朱泽超 on 2026/11/4.Edited by 苏煜凯 on2026/11/29
 //
 
 #include "ChassisTask.h"
 #include "cmsis_os.h"
 #include "dev_dr16.h"
+#include "dev_motor_dm.h"
+#include "dev_referee.h"
+
+DmMotorInstance_s *yaw_motor;
+RefereeInstance_s *Referee;
+
+RefereeInitConfig_s referee_config = {
+    .topic_name = "referee",
+    .uart_handle = &huart6,
+    .mode = UART_IT_MODE,
+};
+
+static DmMotorInitConfig_s Config={
+    .type=J8006,
+	.control_mode = DM_POSITION,
+		  .topic_name = "yaw_motor",
+		  .can_config = {
+		.can_number = 2,
+		.tx_id = 0x01,
+		.rx_id = 0x11,
+	},
+	.parameters = {
+		.pos_max=0.0f,
+		.tor_max=0.0f,
+		.vel_max=0.0f
+	},
+};
 
 //底盘config
 ChassisInitConfig_s chassis_config = {
     .type = Omni_Wheel,
     .motor_config[0] = {
         .topic_name = "left_front_wheel",
-        .type = CHASSIS_WHEELMOTOR_TYPE,
-        .control_mode = CHASSIS_WHEELMOTOR_MODE,
+        .type = M3508,
+        .control_mode = DJI_VELOCITY,
         .id = 1,
         .can_config = {
-            .can_number = CHASSIS_WHEELMOTOR_CANNUMBER,
+            .can_number = 1,
             .rx_id = 0x205,
             .tx_id = 0x1FF
         },
-        .reduction_ratio = 1.0f,
+        .reduction_ratio = 19.2032f,
         .velocity_pid_config = {
             .kp = 0.0f,
             .ki = 0.0f,
@@ -31,15 +58,15 @@ ChassisInitConfig_s chassis_config = {
     },
     .motor_config[1] = {
         .topic_name = "right_front_wheel",
-        .type = CHASSIS_WHEELMOTOR_TYPE,
-        .control_mode = CHASSIS_WHEELMOTOR_MODE,
+        .type = M3508,
+        .control_mode = DJI_VELOCITY,
         .id = 2,
         .can_config = {
-            .can_number = CHASSIS_WHEELMOTOR_CANNUMBER,
+            .can_number = 1,
             .rx_id = 0x206,
             .tx_id = 0x1FF
         },
-        .reduction_ratio = 1.0f,
+        .reduction_ratio = 19.2032f,
         .velocity_pid_config = {
             .kp = 0.0f,
             .ki = 0.0f,
@@ -51,15 +78,15 @@ ChassisInitConfig_s chassis_config = {
     },
     .motor_config[2] = {
         .topic_name = "right_back_wheel",
-        .type = CHASSIS_WHEELMOTOR_TYPE,
-        .control_mode = CHASSIS_WHEELMOTOR_MODE,
+        .type = M3508,
+        .control_mode = DJI_VELOCITY,
         .id = 3,
         .can_config = {
-            .can_number = CHASSIS_WHEELMOTOR_CANNUMBER,
+            .can_number = 1,
             .rx_id = 0x207,
             .tx_id = 0x1FF
         },
-        .reduction_ratio = 1.0f,
+        .reduction_ratio = 19.2032f,
         .velocity_pid_config = {
             .kp = 0.0f,
             .ki = 0.0f,
@@ -71,15 +98,15 @@ ChassisInitConfig_s chassis_config = {
     },
     .motor_config[3] = {
         .topic_name = "left_back_wheel",
-        .type = CHASSIS_WHEELMOTOR_TYPE,
-        .control_mode = CHASSIS_WHEELMOTOR_MODE,
+        .type = M3508,
+        .control_mode = DJI_VELOCITY,
         .id = 4,
         .can_config = {
-            .can_number = CHASSIS_WHEELMOTOR_CANNUMBER,
+            .can_number = 1,
             .rx_id = 0x208,
             .tx_id = 0x1FF
         },
-        .reduction_ratio = 1.0f,
+        .reduction_ratio = 19.2032f,
         .velocity_pid_config = {
             .kp = 0.0f,
             .ki = 0.0f,
@@ -118,7 +145,7 @@ chassis_state_e chassis_state;
  */
 static chassis_state_e Chassis_State(Dr16Instance_s *dr16_instance)
 {
-    if (dr16_instance->dr16_handle.s1 == 1 || dr16_instance == NULL)
+    if (dr16_instance == NULL||dr16_instance->dr16_handle.s1 == 1 )
     {
         return CHASSIS_DISABLE;
     }
@@ -134,10 +161,8 @@ static chassis_state_e Chassis_State(Dr16Instance_s *dr16_instance)
         if (dr16_instance->dr16_handle.s2 == 1)
             return CHASSIS_ENABLE_GYROSCOPE;
     }
-    else
-    {
+
         return CHASSIS_DISABLE;
-    }
 
 }
 
@@ -146,10 +171,18 @@ void ChassisTask(void const * argument)
 {
     //注册函数区
     chassis_instance = Chassis_Register(&chassis_config);
-    dr16_instance = Dr16_Register(&huart6);
+    dr16_instance = Dr16_Register(&huart3);
+    yaw_motor = Motor_DM_Register (&Config);
+    Referee = Referee_Register(&referee_config);
 
     for (;;)
     {
+        chassis_instance->gimbal_yaw_angle = yaw_motor->message.out_position;
+        if(Referee != NULL&&Referee->uart_instance != NULL)
+        {
+            chassis_instance->Chassis_power_limit = Referee->origin_data.ext_robot_status.chassis_power_limit;
+        }
+
         //
         chassis_state = Chassis_State(dr16_instance);
         switch (chassis_state)
@@ -163,22 +196,23 @@ void ChassisTask(void const * argument)
             break;
         case CHASSIS_ENABLE_NORMAL: //独立运动
             Chassis_Change_Mode(chassis_instance, CHASSIS_NORMAL);
-            chassis_instance->Chassis_speed.Vx += dr16_instance->dr16_handle.ch2 * 0.001f/660.0f;
-            chassis_instance->Chassis_speed.Vy += dr16_instance->dr16_handle.ch3 * 0.001f/660.0f;
+            chassis_instance->Chassis_speed.Vx = dr16_instance->dr16_handle.ch2 * 4.0f/660.0f;
+            chassis_instance->Chassis_speed.Vy = dr16_instance->dr16_handle.ch3 * 4.0f/660.0f;
             Chassis_Control(chassis_instance);
             break;
         case CHASSIS_ENABLE_FOLLOW_GIMBAL: //跟随云台
             Chassis_Change_Mode(chassis_instance, CHASSIS_FOLLOW_GIMBAL);
-            chassis_instance->Chassis_speed.Vx += dr16_instance->dr16_handle.ch2 * 0.001f/660.0f;
-            chassis_instance->Chassis_speed.Vy += dr16_instance->dr16_handle.ch3 * 0.001f/660.0f;
+            chassis_instance->Chassis_speed.Vx = dr16_instance->dr16_handle.ch2 * 4.0f/660.0f;
+            chassis_instance->Chassis_speed.Vy = dr16_instance->dr16_handle.ch3 * 4.0f/660.0f;
             Chassis_Control(chassis_instance);
             break;
         case CHASSIS_ENABLE_GYROSCOPE: //小陀螺
             Chassis_Change_Mode(chassis_instance, CHASSIS_GYROSCOPE);
-            chassis_instance->Chassis_speed.Vx += dr16_instance->dr16_handle.ch2 * 0.001f/660.0f;
-            chassis_instance->Chassis_speed.Vy += dr16_instance->dr16_handle.ch3 * 0.001f/660.0f;
+            chassis_instance->Chassis_speed.Vx = dr16_instance->dr16_handle.ch2 * 4.0f/660.0f;
+            chassis_instance->Chassis_speed.Vy = dr16_instance->dr16_handle.ch3 * 4.0f/660.0f;
             Chassis_Control(chassis_instance);
             break;
         }
+        osDelay(2);
     }
 }

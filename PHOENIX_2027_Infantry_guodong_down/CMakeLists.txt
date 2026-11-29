@@ -88,6 +88,7 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
         # phoenix_embedded_base_code/Module/SEGGER/dev_segger.c
         # phoenix_embedded_base_code/Module/SEGGER/Jlink_RTT/SEGGER_RTT.c
         phoenix_embedded_base_code/Module/Servo/dev_servo.c
+        UserFile/Application/ChassisTask/ChassisTask.c
 
 )
 
