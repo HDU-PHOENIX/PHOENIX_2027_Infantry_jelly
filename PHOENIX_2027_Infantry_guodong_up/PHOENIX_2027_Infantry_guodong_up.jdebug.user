@@ -1,30 +1,33 @@
 
 
-GraphedExpression="((big_pitch_instance)->message).out_position", Color=#e56a6f
-GraphedExpression="(big_pitch_instance)->target_position", Color=#35792b
-OpenDocument="tasks.c", FilePath="E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_up/Middlewares/Third_Party/FreeRTOS/Source/tasks.c", Line=3634
+OpenDocument="stm32f4xx_hal_can.c", FilePath="E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_up/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_can.c", Line=1390
+OpenDocument="main.c", FilePath="E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_up/Core/Src/main.c", Line=60
+OpenDocument="GimbalTask.c", FilePath="E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_up/UserFile/Application/GimbalTask/GimbalTask.c", Line=136
+OpenDocument="portmacro.h", FilePath="E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_up/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h", Line=179
+OpenDocument="stm32f4xx_hal_spi.c", FilePath="E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_up/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c", Line=1273
+OpenDocument="tasks.c", FilePath="E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_up/Middlewares/Third_Party/FreeRTOS/Source/tasks.c", Line=3416
 OpenDocument="stm32f4xx_hal.c", FilePath="E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_up/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal.c", Line=310
-OpenDocument="stm32f4xx_hal_spi.c", FilePath="E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_up/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c", Line=1291
-OpenDocument="stm32f4xx_hal_can.c", FilePath="E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_up/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_can.c", Line=1400
-OpenDocument="GimbalTask.c", FilePath="E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_up/UserFile/Application/GimbalTask/GimbalTask.c", Line=149
+OpenDocument="list.c", FilePath="E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_up/Middlewares/Third_Party/FreeRTOS/Source/list.c", Line=60
+OpenDocument="app_ins_task.c", FilePath="E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_up/phoenix_embedded_base_code/Application/app_ins_task.c", Line=143
+OpenDocument="bsp_dwt.c", FilePath="E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_up/phoenix_embedded_base_code/Bsp/DWT/bsp_dwt.c", Line=72
 OpenDocument="alg_pid.h", FilePath="E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_up/phoenix_embedded_base_code/Algorithm/Pid/alg_pid.h", Line=0
 OpenDocument="dev_motor_dji.h", FilePath="E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_up/phoenix_embedded_base_code/Module/Motor/Dji/dev_motor_dji.h", Line=52
-OpenDocument="main.c", FilePath="E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_up/Core/Src/main.c", Line=60
+OpenDocument="dev_bmi088.c", FilePath="E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_up/phoenix_embedded_base_code/Module/BMI088/dev_bmi088.c", Line=332
 OpenDocument="ShootTask.c", FilePath="E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_up/UserFile/Application/ShootTask/ShootTask.c", Line=74
 OpenDocument="Fusion_AHRS.cpp", FilePath="E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_up/phoenix_embedded_base_code/Algorithm/Madgwick/Fusion_AHRS.cpp", Line=200
 OpenDocument="Fusion_AHRS.h", FilePath="E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_up/phoenix_embedded_base_code/Algorithm/Madgwick/Fusion_AHRS.h", Line=241
 OpenToolbar="Debug", Floating=0, x=0, y=0
-OpenWindow="Source Files", DockArea=LEFT, x=0, y=0, w=746, h=242, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=0
+OpenWindow="Source Files", DockArea=LEFT, x=0, y=0, w=746, h=264, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=0
 OpenWindow="Memory 1", DockArea=BOTTOM, x=1, y=0, w=1021, h=258, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=0, EditorAddress=0x20000EC4
-OpenWindow="Watched Data 1", DockArea=LEFT, x=0, y=1, w=746, h=920, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=0
+OpenWindow="Watched Data 1", DockArea=LEFT, x=0, y=1, w=746, h=898, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=0
 OpenWindow="Data Sampling", DockArea=BOTTOM, x=0, y=0, w=1538, h=258, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=0, VisibleTab=0, UniformSampleSpacing=0
-OpenWindow="Timeline", DockArea=RIGHT, x=0, y=0, w=1590, h=1163, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=1, DataPaneShown=1, PowerPaneShown=0, CodePaneShown=0, PinCursor="Cursor Movable", TimePerDiv="500 ms / Div", TimeStampFormat="Time", DataGraphDrawAsPoints=0, DataGraphLegendShown=1, DataGraphUniformSampleSpacing=0, DataGraphLegendPosition="1108;264", DataGraphShowNamesAtCursor=0, PowerGraphDrawAsPoints=0, PowerGraphLegendShown=0, PowerGraphAvgFilterTime=Off, PowerGraphAvgFilterLen=Off, PowerGraphUniformSampleSpacing=0, PowerGraphLegendPosition="364;-69", CodeGraphLegendShown=0, CodeGraphLegendPosition="380;0"
+OpenWindow="Timeline", DockArea=RIGHT, x=0, y=0, w=1473, h=1163, FilterBarShown=0, TotalValueBarShown=0, ToolBarShown=1, DataPaneShown=1, PowerPaneShown=0, CodePaneShown=0, PinCursor="Cursor Movable", TimePerDiv="500 ms / Div", TimeStampFormat="Time", DataGraphDrawAsPoints=0, DataGraphLegendShown=1, DataGraphUniformSampleSpacing=0, DataGraphLegendPosition="153;264", DataGraphShowNamesAtCursor=0, PowerGraphDrawAsPoints=0, PowerGraphLegendShown=0, PowerGraphAvgFilterTime=Off, PowerGraphAvgFilterLen=Off, PowerGraphUniformSampleSpacing=0, PowerGraphLegendPosition="408;-69", CodeGraphLegendShown=0, CodeGraphLegendPosition="424;0"
 SmartViewPlugin="", Page="", Toolbar="Hidden", Window="SmartView 1"
 TableHeader="Source Files", SortCol="File", SortOrder="ASCENDING", VisibleCols=["File";"Status";"Size";"#Insts";"Path"], ColWidths=[271;100;100;100;1150]
-TableHeader="Data Sampling Table", SortCol="None", SortOrder="ASCENDING", VisibleCols=["Index";"Time";" ((big_pitch_instance)->message).out_position";" (big_pitch_instance)->target_position"], ColWidths=[100;100;100;100]
-TableHeader="Data Sampling Setup", SortCol="Expression", SortOrder="ASCENDING", VisibleCols=["Expression";"Type";"Value";"Min";"Max";"Average";"# Changes";"Min. Change";"Max. Change"], ColWidths=[118;100;114;124;114;124;110;126;608]
+TableHeader="Data Sampling Table", SortCol="None", SortOrder="ASCENDING", VisibleCols=["Index";"Time"], ColWidths=[100;100]
+TableHeader="Data Sampling Setup", SortCol="Expression", SortOrder="ASCENDING", VisibleCols=["Expression";"Type";"Value";"Min";"Max";"Average";"# Changes";"Min. Change";"Max. Change"], ColWidths=[118;100;100;100;100;100;110;126;684]
 TableHeader="Power Sampling", SortCol="None", SortOrder="ASCENDING", VisibleCols=["Index";"Time";"Ch 0"], ColWidths=[100;100;100]
-TableHeader="Watched Data 1", SortCol="Expression", SortOrder="ASCENDING", VisibleCols=["Expression";"Value";"Location";"Refresh";"Access"], ColWidths=[202;124;104;316;100]
+TableHeader="Watched Data 1", SortCol="Expression", SortOrder="ASCENDING", VisibleCols=["Expression";"Value";"Location";"Refresh";"Access"], ColWidths=[202;174;104;266;100]
 TableHeader="RegisterSelectionDialog", SortCol="None", SortOrder="ASCENDING", VisibleCols=[], ColWidths=[]
 TableHeader="TargetExceptionDialog", SortCol="Name", SortOrder="ASCENDING", VisibleCols=["Name";"Value";"Address";"Description"], ColWidths=[200;100;100;340]
 WatchedExpression="dial_instance", RefreshRate=5, Window=Watched Data 1
@@ -35,3 +38,4 @@ WatchedExpression="shoot_message", RefreshRate=5, Window=Watched Data 1
 WatchedExpression="big_pitch_instance", RefreshRate=5, Window=Watched Data 1
 WatchedExpression="small_pitch_instance", RefreshRate=5, Window=Watched Data 1
 WatchedExpression="GimbalTask.c::gimbal_message", RefreshRate=5, Window=Watched Data 1
+WatchedExpression="Quater", RefreshRate=5, Window=Watched Data 1

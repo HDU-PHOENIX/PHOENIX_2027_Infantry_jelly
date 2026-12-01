@@ -89,18 +89,18 @@ static RsMotorInitConfig_s small_pitch_config = {
     },
     .control_mode = RS_POSITION,
     .velocity_pid_config = {
-        .kp = 0.0f,
-        .ki = 0.0f,
+        .kp = 2.0f,
+        .ki = 0.05f,
         .kd = 0.0f,
-        .i_max = 0.0f,
-        .out_max = 0.0f
+        .i_max = 3.0f,
+        .out_max = 5.5f
     },
     .angle_pid_config = {
-        .kp = 0.0f,
+        .kp = 12.0f,
         .ki = 0.0f,
         .kd = 0.0f,
         .i_max = 0.0f,
-        .out_max = 0.0f
+        .out_max = 50.0f
     }
 };
 
@@ -142,6 +142,9 @@ void GimbalTask(void const * argument)
     /* Infinite loop */
     for(;;)
     {
+        while (!Quater.ins_ready)
+        {
+        };
 
         gimbal_fun(gimbal_message, rm_massage, Quater); //得到目标值
         //*****电机控制*****//

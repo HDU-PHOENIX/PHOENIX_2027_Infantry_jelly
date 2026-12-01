@@ -19,10 +19,10 @@
 #define M_PI 3.1415926f
 #endif
 //遥控器灵敏度
-#define SENSITIVITY (0.001f/660.0f)
+#define SENSITIVITY (0.01f/660.0f)
 //小pitch限位
-#define SMALL_PITCH_LIMIT_UP 2.15f           //小pitch上限
-#define SMALL_PITCH_LIMIT_DOWN -3.00f         //小pitch下限
+#define SMALL_PITCH_LIMIT_UP 3.1f           //小pitch上限
+#define SMALL_PITCH_LIMIT_DOWN 2.00f         //小pitch下限
 #define SMALL_PITCH_NORMAL_POSITION 2.73f    //小pitch水平位置
 #define SMALL_PITCH_FOLD_POSITION 1.81f      //小pitch折叠位置
 //大pitch位置
@@ -71,8 +71,9 @@ typedef struct
 //云台控制信息汇总
 typedef struct
 {
-    bool gimbal_init_state;           //云台初始化状态标志，0为未初始化，1为已初始化
-    gimbal_mode_e gimbal_mode;         //云台状态
+    bool gimbal_init_state;              //云台初始化状态标志，0为未初始化，1为已初始化
+    bool gimbal_fold_state;              //云台折叠状态标志，0为折叠状态中，1为已从折叠状态恢复可正常控制
+    gimbal_mode_e gimbal_mode;           //云台状态
 
     gimbal_motor_message_s yaw;          //yaw轴控制信息
     gimbal_motor_message_s big_pitch;    //大pitch轴控制信息
