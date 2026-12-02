@@ -1,4 +1,4 @@
-E:/rm1/active/jelly/PHOENIX_2027_Infantry_jelly/PHOENIX_2027_Infantry_guodong_down/Core/Src/usart.c:34:6:MX_USART3_UART_Init	8	static
-E:/rm1/active/jelly/PHOENIX_2027_Infantry_jelly/PHOENIX_2027_Infantry_guodong_down/Core/Src/usart.c:63:6:MX_USART6_UART_Init	8	static
-E:/rm1/active/jelly/PHOENIX_2027_Infantry_jelly/PHOENIX_2027_Infantry_guodong_down/Core/Src/usart.c:91:6:HAL_UART_MspInit	56	static
-E:/rm1/active/jelly/PHOENIX_2027_Infantry_jelly/PHOENIX_2027_Infantry_guodong_down/Core/Src/usart.c:188:6:HAL_UART_MspDeInit	16	static
+E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_down/Core/Src/usart.c:34:6:MX_USART3_UART_Init	8	static
+E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_down/Core/Src/usart.c:63:6:MX_USART6_UART_Init	8	static
+E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_down/Core/Src/usart.c:91:6:HAL_UART_MspInit	56	static
+E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_down/Core/Src/usart.c:188:6:HAL_UART_MspDeInit	16	static

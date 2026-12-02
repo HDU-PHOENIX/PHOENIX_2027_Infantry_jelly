@@ -1,0 +1,12 @@
+E:/Sand_Box/deepseek/tmp/PHOENIX_2027_Infantry_guodong_down/UserFile/Jelly_UI/UI/ui_interface.c:13:6:ui_bind_sender	0	static
+E:/Sand_Box/deepseek/tmp/PHOENIX_2027_Infantry_guodong_down/UserFile/Jelly_UI/UI/ui_interface.c:20:6:ui_begin_batch	0	static
+E:/Sand_Box/deepseek/tmp/PHOENIX_2027_Infantry_guodong_down/UserFile/Jelly_UI/UI/ui_interface.c:21:6:ui_batch_ok	0	static
+E:/Sand_Box/deepseek/tmp/PHOENIX_2027_Infantry_guodong_down/UserFile/Jelly_UI/UI/ui_interface.c:35:6:print_message	16	static
+E:/Sand_Box/deepseek/tmp/PHOENIX_2027_Infantry_guodong_down/UserFile/Jelly_UI/UI/ui_interface.c:23:6:ui_send_frame	8	static
+E:/Sand_Box/deepseek/tmp/PHOENIX_2027_Infantry_guodong_down/UserFile/Jelly_UI/UI/ui_interface.c:61:15:calc_crc8	8	static
+E:/Sand_Box/deepseek/tmp/PHOENIX_2027_Infantry_guodong_down/UserFile/Jelly_UI/UI/ui_interface.c:106:10:calc_crc16	8	static
+E:/Sand_Box/deepseek/tmp/PHOENIX_2027_Infantry_guodong_down/UserFile/Jelly_UI/UI/ui_interface.c:135:1:ui_proc_1_frame	8	static
+E:/Sand_Box/deepseek/tmp/PHOENIX_2027_Infantry_guodong_down/UserFile/Jelly_UI/UI/ui_interface.c:136:1:ui_proc_2_frame	8	static
+E:/Sand_Box/deepseek/tmp/PHOENIX_2027_Infantry_guodong_down/UserFile/Jelly_UI/UI/ui_interface.c:137:1:ui_proc_5_frame	8	static
+E:/Sand_Box/deepseek/tmp/PHOENIX_2027_Infantry_guodong_down/UserFile/Jelly_UI/UI/ui_interface.c:138:1:ui_proc_7_frame	8	static
+E:/Sand_Box/deepseek/tmp/PHOENIX_2027_Infantry_guodong_down/UserFile/Jelly_UI/UI/ui_interface.c:140:6:ui_proc_string_frame	8	static

@@ -1,8 +1,8 @@
-E:/rm1/active/jelly/PHOENIX_2027_Infantry_jelly/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Module/Buzzer/bsp_buzzer.c:19:19:buzzer_register	24	static
-E:/rm1/active/jelly/PHOENIX_2027_Infantry_jelly/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Module/Buzzer/bsp_buzzer.c:35:6:buzzer_init	16	static
-E:/rm1/active/jelly/PHOENIX_2027_Infantry_jelly/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Module/Buzzer/bsp_buzzer.c:48:13:buzzer_on	16	static
-E:/rm1/active/jelly/PHOENIX_2027_Infantry_jelly/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Module/Buzzer/bsp_buzzer.c:54:6:buzzer_off	16	static
-E:/rm1/active/jelly/PHOENIX_2027_Infantry_jelly/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Module/Buzzer/bsp_buzzer.c:63:13:buzzer_delay	16	static
-E:/rm1/active/jelly/PHOENIX_2027_Infantry_jelly/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Module/Buzzer/bsp_buzzer.c:68:6:buzzer_play_frequency	40	static
-E:/rm1/active/jelly/PHOENIX_2027_Infantry_jelly/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Module/Buzzer/bsp_buzzer.c:93:6:buzzer_play_note	64	static
-E:/rm1/active/jelly/PHOENIX_2027_Infantry_jelly/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Module/Buzzer/bsp_buzzer.c:110:6:buzzer_play_sheet	40	static
+E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Module/Buzzer/bsp_buzzer.c:19:19:buzzer_register	24	static
+E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Module/Buzzer/bsp_buzzer.c:35:6:buzzer_init	16	static
+E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Module/Buzzer/bsp_buzzer.c:48:13:buzzer_on	16	static
+E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Module/Buzzer/bsp_buzzer.c:54:6:buzzer_off	16	static
+E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Module/Buzzer/bsp_buzzer.c:63:13:buzzer_delay	16	static
+E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Module/Buzzer/bsp_buzzer.c:68:6:buzzer_play_frequency	40	static
+E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Module/Buzzer/bsp_buzzer.c:93:6:buzzer_play_note	64	static
+E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Module/Buzzer/bsp_buzzer.c:110:6:buzzer_play_sheet	40	static

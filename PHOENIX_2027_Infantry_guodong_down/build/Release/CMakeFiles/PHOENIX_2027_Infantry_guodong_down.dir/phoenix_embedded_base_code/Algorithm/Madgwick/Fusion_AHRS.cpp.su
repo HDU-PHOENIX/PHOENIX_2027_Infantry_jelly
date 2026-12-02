@@ -1,0 +1,17 @@
+E:/Sand_Box/deepseek/tmp/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Algorithm/Madgwick/Fusion_AHRS.h:165:21:float FusionFastInverseSqrt(float)	0	static
+E:/Sand_Box/deepseek/tmp/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Algorithm/Madgwick/Fusion_AHRS.cpp:107:6:void FusionAhrsReset(FusionAhrs*)	8	static
+E:/Sand_Box/deepseek/tmp/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Algorithm/Madgwick/Fusion_AHRS.cpp:151:6:void FusionAhrsSetSettings(FusionAhrs*, const FusionAhrsSettings*)	24	static
+E:/Sand_Box/deepseek/tmp/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Algorithm/Madgwick/Fusion_AHRS.cpp:91:6:void FusionAhrsInitialise(FusionAhrs*)	40	static
+E:/Sand_Box/deepseek/tmp/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Algorithm/Madgwick/Fusion_AHRS.cpp:396:18:FusionQuaternion FusionAhrsGetQuaternion(const FusionAhrs*)	32	static
+E:/Sand_Box/deepseek/tmp/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Algorithm/Madgwick/Fusion_AHRS.cpp:405:6:void FusionAhrsSetQuaternion(FusionAhrs*, FusionQuaternion)	24	static
+E:/Sand_Box/deepseek/tmp/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Algorithm/Madgwick/Fusion_AHRS.cpp:414:14:FusionVector FusionAhrsGetGravity(const FusionAhrs*)	32	static
+E:/Sand_Box/deepseek/tmp/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Algorithm/Madgwick/Fusion_AHRS.cpp:430:14:FusionVector FusionAhrsGetLinearAcceleration(const FusionAhrs*)	64	static
+E:/Sand_Box/deepseek/tmp/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Algorithm/Madgwick/Fusion_AHRS.cpp:448:14:FusionVector FusionAhrsGetEarthAcceleration(const FusionAhrs*)	32	static
+E:/Sand_Box/deepseek/tmp/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Algorithm/Madgwick/Fusion_AHRS.cpp:482:26:FusionAhrsInternalStates FusionAhrsGetInternalStates(const FusionAhrs*)	16	static
+E:/Sand_Box/deepseek/tmp/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Algorithm/Madgwick/Fusion_AHRS.cpp:497:17:FusionAhrsFlags FusionAhrsGetFlags(const FusionAhrs*)	8	static
+E:/Sand_Box/deepseek/tmp/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Algorithm/Madgwick/Fusion_AHRS.cpp:510:6:void FusionAhrsSetHeading(FusionAhrs*, float)	40	static
+E:/Sand_Box/deepseek/tmp/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Algorithm/Madgwick/Fusion_AHRS.cpp:536:6:void FusionOffsetInitialise(FusionOffset*, unsigned int)	0	static
+E:/Sand_Box/deepseek/tmp/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Algorithm/Madgwick/Fusion_AHRS.cpp:560:14:FusionVector FusionOffsetUpdate(FusionOffset*, FusionVector)	48	static
+E:/Sand_Box/deepseek/tmp/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Algorithm/Madgwick/Fusion_AHRS.cpp:658:6:void Madgwick_updateIMU(float, float, float, float, float, float)	56	static
+E:/Sand_Box/deepseek/tmp/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Algorithm/Madgwick/Fusion_AHRS.cpp:195:6:void FusionAhrsUpdate(FusionAhrs*, FusionVector, FusionVector, float)	80	static
+E:/Sand_Box/deepseek/tmp/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Algorithm/Madgwick/Fusion_AHRS.cpp:182:6:void FusionAhrsUpdateNoMagnetometer(FusionAhrs*, FusionVector, FusionVector, float)	24	static

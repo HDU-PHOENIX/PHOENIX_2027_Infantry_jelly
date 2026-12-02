@@ -1,8 +1,8 @@
-E:/rm1/active/jelly/PHOENIX_2027_Infantry_jelly/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Module/Motor/Dji/dev_motor_dji.c:23:14:Motor_Dji_Protect	24	static
-E:/rm1/active/jelly/PHOENIX_2027_Infantry_jelly/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Module/Motor/Dji/dev_motor_dji.c:42:13:Motor_Dji_Grouping	32	static
-E:/rm1/active/jelly/PHOENIX_2027_Infantry_jelly/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Module/Motor/Dji/dev_motor_dji.c:66:13:Motor_Dji_Decode	56	static
-E:/rm1/active/jelly/PHOENIX_2027_Infantry_jelly/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Module/Motor/Dji/dev_motor_dji.c:116:21:Motor_Dji_Register	24	static
-E:/rm1/active/jelly/PHOENIX_2027_Infantry_jelly/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Module/Motor/Dji/dev_motor_dji.c:157:6:Motor_Dji_Control	16	static
-E:/rm1/active/jelly/PHOENIX_2027_Infantry_jelly/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Module/Motor/Dji/dev_motor_dji.c:172:6:Motor_Dji_SetCurrent	16	static
-E:/rm1/active/jelly/PHOENIX_2027_Infantry_jelly/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Module/Motor/Dji/dev_motor_dji.c:195:6:Motor_Dji_Transmit	16	static
-E:/rm1/active/jelly/PHOENIX_2027_Infantry_jelly/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Module/Motor/Dji/dev_motor_dji.c:207:6:Motor_Dji_Change_Mode	16	static
+E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Module/Motor/Dji/dev_motor_dji.c:23:14:Motor_Dji_Protect	24	static
+E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Module/Motor/Dji/dev_motor_dji.c:42:13:Motor_Dji_Grouping	32	static
+E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Module/Motor/Dji/dev_motor_dji.c:66:13:Motor_Dji_Decode	56	static
+E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Module/Motor/Dji/dev_motor_dji.c:116:21:Motor_Dji_Register	24	static
+E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Module/Motor/Dji/dev_motor_dji.c:157:6:Motor_Dji_Control	16	static
+E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Module/Motor/Dji/dev_motor_dji.c:172:6:Motor_Dji_SetCurrent	16	static
+E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Module/Motor/Dji/dev_motor_dji.c:195:6:Motor_Dji_Transmit	16	static
+E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Module/Motor/Dji/dev_motor_dji.c:207:6:Motor_Dji_Change_Mode	16	static

@@ -3,22 +3,21 @@
 //
 
 #include "ChassisTask.h"
+#include "BoardCom.h"
 #include "cmsis_os.h"
-#include "dev_dr16.h"
 #include "dev_motor_dm.h"
 #include "dev_referee.h"
 
-DmMotorInstance_s *yaw_motor;
-RefereeInstance_s *Referee;
-
+//***** config区 *****//
+//裁判系统config
 RefereeInitConfig_s referee_config = {
     .topic_name = "referee",
     .uart_handle = &huart6,
     .mode = UART_IT_MODE,
 };
-
+//yaw电机config
 static DmMotorInitConfig_s Config={
-    .type=J8006,
+    .type = J8006,
 	.control_mode = DM_POSITION,
 		  .topic_name = "yaw_motor",
 		  .can_config = {
@@ -32,7 +31,6 @@ static DmMotorInitConfig_s Config={
 		.vel_max=0.0f
 	},
 };
-
 //底盘config
 ChassisInitConfig_s chassis_config = {
     .type = Omni_Wheel,
@@ -131,88 +129,67 @@ ChassisInitConfig_s chassis_config = {
     .gimbal_yaw_zero = 0.0f,
     .Gyroscope_Speed = 0.0f,
 };
-//实例注册区
-ChassisInstance_s *chassis_instance;
-Dr16Instance_s *dr16_instance;
-//特殊变量赋值区
-chassis_state_e chassis_state;
+//板间通讯config
+CanInitConfig_s down_com_config = {
+    .topic_name = "DOWN_COM",
+    .can_number = 2,
+    .rx_id = 0x99,
+    .tx_id = 0x98
+};
+//***** 实例注册区 *****//
+DmMotorInstance_s *yaw_motor;
+RefereeInstance_s *Referee;
+ChassisInstance_s* chassis_instance;
+ComInstance_s *down_instance;
+//***** 特殊变量赋值区 *****//
 
-/**
- * @brief 遥控器控制底盘状态函数
- * @param dr16_instance
- * @return 底盘状态chassis_state_e
- * @note 中中独立，中下跟随，下中陀螺，其他失能
- */
-static chassis_state_e Chassis_State(Dr16Instance_s *dr16_instance)
-{
-    if (dr16_instance == NULL||dr16_instance->dr16_handle.s1 == 1 )
-    {
-        return CHASSIS_DISABLE;
-    }
-    else if (dr16_instance->dr16_handle.s1 == 3)
-    {
-        if (dr16_instance->dr16_handle.s2 == 3)
-            return CHASSIS_ENABLE_NORMAL;
-        if (dr16_instance->dr16_handle.s2 == 2)
-            return CHASSIS_ENABLE_FOLLOW_GIMBAL;
-    }
-    else if (dr16_instance->dr16_handle.s1 == 2)
-    {
-        if (dr16_instance->dr16_handle.s2 == 1)
-            return CHASSIS_ENABLE_GYROSCOPE;
-    }
-
-        return CHASSIS_DISABLE;
-
-}
 
 //底盘freertos函数
 void ChassisTask(void const * argument)
 {
-    //注册函数区
+    //***** 注册函数区 *****//
     chassis_instance = Chassis_Register(&chassis_config);
-    dr16_instance = Dr16_Register(&huart3);
     yaw_motor = Motor_DM_Register (&Config);
     Referee = Referee_Register(&referee_config);
-
+    down_instance = Com_Register(&down_com_config);
     for (;;)
     {
-        chassis_instance->gimbal_yaw_angle = yaw_motor->message.out_position;
-        if(Referee != NULL&&Referee->uart_instance != NULL)
+
+        if(Referee != NULL && Referee->uart_instance != NULL)
         {
             chassis_instance->Chassis_power_limit = Referee->origin_data.ext_robot_status.chassis_power_limit;
         }
+        chassis_instance->gimbal_yaw_angle = yaw_motor->message.out_position;
 
-        //
-        chassis_state = Chassis_State(dr16_instance);
-        switch (chassis_state)
+        switch (down_instance->up_com_instance->ChassisMode)
         {
-        case CHASSIS_DISABLE: //失能
+        case COM_CHASSIS_DISABLE: //失能
             Motor_Dji_SetCurrent(chassis_instance->chassis_motor[0], 0);
             Motor_Dji_SetCurrent(chassis_instance->chassis_motor[1], 0);
             Motor_Dji_SetCurrent(chassis_instance->chassis_motor[2], 0);
             Motor_Dji_SetCurrent(chassis_instance->chassis_motor[3], 0);
             Chassis_Transmit(chassis_instance);
             break;
-        case CHASSIS_ENABLE_NORMAL: //独立运动
+        case COM_CHASSIS_NORMAL: //独立运动
             Chassis_Change_Mode(chassis_instance, CHASSIS_NORMAL);
-            chassis_instance->Chassis_speed.Vx = dr16_instance->dr16_handle.ch2 * 4.0f/660.0f;
-            chassis_instance->Chassis_speed.Vy = dr16_instance->dr16_handle.ch3 * 4.0f/660.0f;
+            chassis_instance->Chassis_speed.Vx = down_instance->up_com_instance->vx;
+            chassis_instance->Chassis_speed.Vy = down_instance->up_com_instance->vy;
             Chassis_Control(chassis_instance);
             break;
-        case CHASSIS_ENABLE_FOLLOW_GIMBAL: //跟随云台
+        case COM_CHASSIS_FOLLOW_GIMBAL: //跟随云台
             Chassis_Change_Mode(chassis_instance, CHASSIS_FOLLOW_GIMBAL);
-            chassis_instance->Chassis_speed.Vx = dr16_instance->dr16_handle.ch2 * 4.0f/660.0f;
-            chassis_instance->Chassis_speed.Vy = dr16_instance->dr16_handle.ch3 * 4.0f/660.0f;
+            chassis_instance->Chassis_speed.Vx = down_instance->up_com_instance->vx;
+            chassis_instance->Chassis_speed.Vy = down_instance->up_com_instance->vy;
             Chassis_Control(chassis_instance);
             break;
-        case CHASSIS_ENABLE_GYROSCOPE: //小陀螺
+        case COM_CHASSIS_GYROSCOPE: //小陀螺
             Chassis_Change_Mode(chassis_instance, CHASSIS_GYROSCOPE);
-            chassis_instance->Chassis_speed.Vx = dr16_instance->dr16_handle.ch2 * 4.0f/660.0f;
-            chassis_instance->Chassis_speed.Vy = dr16_instance->dr16_handle.ch3 * 4.0f/660.0f;
+            chassis_instance->Chassis_speed.Vx = down_instance->up_com_instance->vx;
+            chassis_instance->Chassis_speed.Vy = down_instance->up_com_instance->vy;
+            chassis_instance->Chassis_speed.Vw = chassis_instance->Gyroscope_Speed;
             Chassis_Control(chassis_instance);
             break;
         }
-        osDelay(2);
+        osDelay(1);
     }
 }

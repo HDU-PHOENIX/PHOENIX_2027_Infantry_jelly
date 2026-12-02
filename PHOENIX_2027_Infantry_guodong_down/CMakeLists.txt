@@ -6,6 +6,24 @@ cmake_minimum_required(VERSION 3.22)
 #
 # User is free to modify the file as much as necessary
 #
+# 文件结构：
+#   1. 工程基础设置            （一般不用改）
+#   2. CubeMX 生成的代码        （在 cmake/stm32cubemx 中，不要手改）
+#   3. phoenix_embedded_base_code 基础库源文件/头文件路径
+#   4. UserFile 用户代码        （自动收集，新增文件后无需改本文件）
+#   5. 全局宏定义与链接库
+#
+# 说明：本文件与 PHOENIX_2027_Infantry_guodong_up 的 CMakeLists.txt 结构保持一致，
+#       差异只在与硬件相关的部分：
+#       - 本工程没有 USB_DEVICE（CubeMX 未开启 USB 设备），因此不加 USB 头文件路径；
+#       - 本工程没有 DSP_LIB 目录，CMSIS-DSP 头文件由 Middlewares/ST/ARM/DSP/Inc 提供
+#         （在 cmake/stm32cubemx/CMakeLists.txt 里已经加过）；
+#       - 本工程未启用 Minipc 模块（按原配置保持关闭）。
+#
+
+# ============================================================================
+# 1. 工程基础设置
+# ============================================================================
 
 # Setup compiler settings
 set(CMAKE_C_STANDARD 11)
@@ -34,113 +52,164 @@ enable_language(C ASM)
 # Create an executable object type
 add_executable(${CMAKE_PROJECT_NAME})
 
+# 基础库根目录（本项目以源码目录形式放在工程下，作为 git submodule 时默认同名）
+set(PHOENIX_LIB_DIR ${CMAKE_CURRENT_SOURCE_DIR}/phoenix_embedded_base_code)
+
+# 用户代码根目录
+set(USER_DIR ${CMAKE_CURRENT_SOURCE_DIR}/UserFile)
+
 # Add STM32CubeMX generated sources
 add_subdirectory(cmake/stm32cubemx)
 
-# Link directories setup
-target_link_directories(${CMAKE_PROJECT_NAME} PRIVATE
-    # Add user defined library search paths
+# ============================================================================
+# 2. phoenix_embedded_base_code 基础库源文件
+#    按需增删；用不到的模块注释掉即可（注释掉的模块同时也别加它的头文件路径）
+# ============================================================================
+set(PHOENIX_LIB_SRC
+    # ---- Algorithm 算法层 ----
+    ${PHOENIX_LIB_DIR}/Algorithm/Chassis_calc/alg_chassis_calc.c
+    ${PHOENIX_LIB_DIR}/Algorithm/Crc/alg_crc.c
+    ${PHOENIX_LIB_DIR}/Algorithm/Fliters/alg_fliter.c
+    ${PHOENIX_LIB_DIR}/Algorithm/Kalman/Kalman.c
+    ${PHOENIX_LIB_DIR}/Algorithm/Madgwick/MadgwickAHRS.c
+    ${PHOENIX_LIB_DIR}/Algorithm/Madgwick/Fusion_AHRS.cpp   # 注意: 这是C++实现, INS任务里的FusionAhrs*都在这里
+    ${PHOENIX_LIB_DIR}/Algorithm/Mahony/alg_mahony.c
+    ${PHOENIX_LIB_DIR}/Algorithm/Pid/alg_pid.c
+    ${PHOENIX_LIB_DIR}/Algorithm/SMC/alg_smc.c
+    # 注意：Algorithm/LQR/alg_lqr.c 暂时不能打开，
+    #       alg_lqr.h 里 LQR_Update() 声明的是 3 个参数，alg_lqr.c 实现的是 4 个参数，
+    #       会把“参数个数不匹配”当错误报出来。等头文件/实现统一后再打开下面两行。
+    # ${PHOENIX_LIB_DIR}/Algorithm/LQR/alg_lqr.c
+
+    # ---- Application 应用层 ----
+    ${PHOENIX_LIB_DIR}/Application/app_ins_task.c
+
+    # ---- Bsp 板级支持层 ----
+    ${PHOENIX_LIB_DIR}/Bsp/Can/bsp_can.c
+    ${PHOENIX_LIB_DIR}/Bsp/DWT/bsp_dwt.c
+    # ${PHOENIX_LIB_DIR}/Bsp/Exti/bsp_exti.c
+    ${PHOENIX_LIB_DIR}/Bsp/Fdcan/bsp_fdcan.c
+    ${PHOENIX_LIB_DIR}/Bsp/GPIO/bsp_gpio.c
+    ${PHOENIX_LIB_DIR}/Bsp/I2c/bsp_iic.c
+    ${PHOENIX_LIB_DIR}/Bsp/Log/bsp_log.c
+    ${PHOENIX_LIB_DIR}/Bsp/PWM/bsp_pwm.c
+    ${PHOENIX_LIB_DIR}/Bsp/SPI/bsp_spi.c
+    # ${PHOENIX_LIB_DIR}/Bsp/Tim/bsp_tim.c
+    ${PHOENIX_LIB_DIR}/Bsp/Uart/bsp_uart.c
+
+    # ---- Module 设备模块层 ----
+    ${PHOENIX_LIB_DIR}/Module/BMI088/dev_bmi088.c
+    ${PHOENIX_LIB_DIR}/Module/Buzzer/bsp_buzzer.c
+    # ${PHOENIX_LIB_DIR}/Module/Buzzer/music_sheet.c        # 用到乐谱播放时打开
+    # ${PHOENIX_LIB_DIR}/Module/Com_System/Com_System.c
+    # ${PHOENIX_LIB_DIR}/Module/Com_System/Queue.c
+    ${PHOENIX_LIB_DIR}/Module/Daemon/dev_daemon.c
+    ${PHOENIX_LIB_DIR}/Module/Dr16/dev_dr16.c
+    ${PHOENIX_LIB_DIR}/Module/Et08a/dev_et08a.c
+    ${PHOENIX_LIB_DIR}/Module/Ist8310/dev_ist_8310.c
+    ${PHOENIX_LIB_DIR}/Module/Led/dev_led.c
+    # ${PHOENIX_LIB_DIR}/Module/Minipc/dev_minipc.c        # 本车不用 MiniPC，保持关闭
+    ${PHOENIX_LIB_DIR}/Module/Motor/Bm/dev_motor_bm.c
+    ${PHOENIX_LIB_DIR}/Module/Motor/Dji/dev_motor_dji.c
+    ${PHOENIX_LIB_DIR}/Module/Motor/Dm/dev_motor_dm.c
+    ${PHOENIX_LIB_DIR}/Module/Motor/Lk/dev_motor_lk.c
+    ${PHOENIX_LIB_DIR}/Module/Motor/RobStride/dev_motor_rs.c
+    ${PHOENIX_LIB_DIR}/Module/Motor/Unitree/dev_motor_unitree.c
+    ${PHOENIX_LIB_DIR}/Module/Referee/dev_referee.c
+    # ${PHOENIX_LIB_DIR}/Module/Referee/dev_referee_ui.c
+    ${PHOENIX_LIB_DIR}/Module/Servo/dev_servo.c
+    # ${PHOENIX_LIB_DIR}/Module/SEGGER/dev_segger.c        # J-Link RTT 的额外封装，一般用不到
+
+    # ---- J-Link RTT 日志（robot_config.h 里 USER_LOG 已打开，bsp_log.c 依赖，必须保留）----
+    ${PHOENIX_LIB_DIR}/Module/SEGGER/Jlink_RTT/SEGGER_RTT.c
+    ${PHOENIX_LIB_DIR}/Module/SEGGER/Jlink_RTT/SEGGER_RTT_printf.c
 )
 
-# Add sources to executable
+# ============================================================================
+# 3. phoenix_embedded_base_code 基础库头文件路径
+# ============================================================================
+set(PHOENIX_LIB_INC
+    # ---- Algorithm 算法层 ----
+    ${PHOENIX_LIB_DIR}/Algorithm/Chassis_calc
+    ${PHOENIX_LIB_DIR}/Algorithm/Crc
+    ${PHOENIX_LIB_DIR}/Algorithm/Fliters
+    ${PHOENIX_LIB_DIR}/Algorithm/Kalman
+    ${PHOENIX_LIB_DIR}/Algorithm/Madgwick
+    ${PHOENIX_LIB_DIR}/Algorithm/Mahony
+    ${PHOENIX_LIB_DIR}/Algorithm/Pid
+    ${PHOENIX_LIB_DIR}/Algorithm/SMC
+    # ${PHOENIX_LIB_DIR}/Algorithm/LQR
+
+    # ---- Application 应用层 ----
+    ${PHOENIX_LIB_DIR}/Application
+
+    # ---- Bsp 板级支持层 ----
+    ${PHOENIX_LIB_DIR}/Bsp/Can
+    ${PHOENIX_LIB_DIR}/Bsp/DWT
+    # ${PHOENIX_LIB_DIR}/Bsp/Exti
+    ${PHOENIX_LIB_DIR}/Bsp/Fdcan
+    ${PHOENIX_LIB_DIR}/Bsp/GPIO
+    ${PHOENIX_LIB_DIR}/Bsp/I2c
+    ${PHOENIX_LIB_DIR}/Bsp/Log
+    ${PHOENIX_LIB_DIR}/Bsp/PWM
+    ${PHOENIX_LIB_DIR}/Bsp/SPI
+    # ${PHOENIX_LIB_DIR}/Bsp/Tim
+    ${PHOENIX_LIB_DIR}/Bsp/Uart
+
+    # ---- Module 设备模块层 ----
+    ${PHOENIX_LIB_DIR}/Module/BMI088
+    ${PHOENIX_LIB_DIR}/Module/Buzzer
+    # ${PHOENIX_LIB_DIR}/Module/Com_System
+    ${PHOENIX_LIB_DIR}/Module/Daemon
+    ${PHOENIX_LIB_DIR}/Module/Dr16
+    ${PHOENIX_LIB_DIR}/Module/Et08a
+    ${PHOENIX_LIB_DIR}/Module/Ist8310
+    ${PHOENIX_LIB_DIR}/Module/Led
+    # ${PHOENIX_LIB_DIR}/Module/Minipc
+    ${PHOENIX_LIB_DIR}/Module/Motor/Bm
+    ${PHOENIX_LIB_DIR}/Module/Motor/Dji
+    ${PHOENIX_LIB_DIR}/Module/Motor/Dm
+    ${PHOENIX_LIB_DIR}/Module/Motor/Lk
+    ${PHOENIX_LIB_DIR}/Module/Motor/RobStride
+    ${PHOENIX_LIB_DIR}/Module/Motor/Unitree
+    ${PHOENIX_LIB_DIR}/Module/Referee
+    ${PHOENIX_LIB_DIR}/Module/Servo
+    ${PHOENIX_LIB_DIR}/Module/SEGGER
+    ${PHOENIX_LIB_DIR}/Module/SEGGER/Jlink_RTT
+)
+
+# ============================================================================
+# 4. UserFile 用户代码
+#    约定：自己的代码全部放在 UserFile/ 下，按 Algorithm/Application/Bsp/Module 分层，
+#    新增 .c/.h 后直接重新 build 即可，不用再回来改这个文件。
+#    （CONFIGURE_DEPENDS 会让 ninja 在文件增删后自动重新 configure）
+#
+#    当前已收集：Application/ChassisTask、Bsp/BoardCom、Jelly_UI/UI
+# ============================================================================
+file(GLOB_RECURSE USER_SRC CONFIGURE_DEPENDS
+    ${USER_DIR}/*.c
+)
+
+# UserFile 下所有子目录都加入头文件搜索路径，直接 #include "xxx.h" 即可
+file(GLOB_RECURSE USER_ENTRIES CONFIGURE_DEPENDS LIST_DIRECTORIES true ${USER_DIR}/*)
+set(USER_INC ${USER_DIR})
+foreach(_entry ${USER_ENTRIES})
+    if(IS_DIRECTORY "${_entry}")
+        list(APPEND USER_INC "${_entry}")
+    endif()
+endforeach()
+
+# ============================================================================
+# 5. 汇总：源文件 / 头文件路径 / 宏 / 链接库
+# ============================================================================
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
-    # Add user sources here
-        phoenix_embedded_base_code/Algorithm/Chassis_calc/alg_chassis_calc.c
-        phoenix_embedded_base_code/Algorithm/Crc/alg_crc.c
-        phoenix_embedded_base_code/Algorithm/Fliters/alg_fliter.c
-        phoenix_embedded_base_code/Algorithm/Kalman/Kalman.c
-        phoenix_embedded_base_code/Algorithm/Mahony/alg_mahony.c
-        phoenix_embedded_base_code/Algorithm/Pid/alg_pid.c
-        phoenix_embedded_base_code/Algorithm/SMC/alg_smc.c
-
-        phoenix_embedded_base_code/Application/app_ins_task.c
-
-        phoenix_embedded_base_code/Bsp/Can/bsp_can.c
-        phoenix_embedded_base_code/Bsp/DWT/bsp_dwt.c
-        # phoenix_embedded_base_code/Bsp/Exti/bsp_exti.c
-        phoenix_embedded_base_code/Bsp/Fdcan/bsp_fdcan.c
-        phoenix_embedded_base_code/Bsp/GPIO/bsp_gpio.c
-        phoenix_embedded_base_code/Bsp/I2c/bsp_iic.c
-        phoenix_embedded_base_code/Bsp/Log/bsp_log.c
-        phoenix_embedded_base_code/Bsp/PWM/bsp_pwm.c
-        phoenix_embedded_base_code/Bsp/SPI/bsp_spi.c
-        # phoenix_embedded_base_code/Bsp/Tim/bsp_tim.c
-        phoenix_embedded_base_code/Bsp/Uart/bsp_uart.c
-
-        phoenix_embedded_base_code/Module/BMI088/dev_bmi088.c
-        phoenix_embedded_base_code/Module/Buzzer/bsp_buzzer.c
-        # phoenix_embedded_base_code/Module/Com_System/Com_System.c
-        # phoenix_embedded_base_code/Module/Com_System/Queue.c
-        phoenix_embedded_base_code/Module/Daemon/dev_daemon.c
-        phoenix_embedded_base_code/Module/Dr16/dev_dr16.c
-        phoenix_embedded_base_code/Module/Et08a/dev_et08a.c
-        phoenix_embedded_base_code/Module/Ist8310/dev_ist_8310.c
-        phoenix_embedded_base_code/Module/Led/dev_led.c
-        # phoenix_embedded_base_code/Module/Minipc/dev_minipc.c
-        phoenix_embedded_base_code/Module/Motor/Bm/dev_motor_bm.c
-        phoenix_embedded_base_code/Module/Motor/Dji/dev_motor_dji.c
-        phoenix_embedded_base_code/Module/Motor/Dm/dev_motor_dm.c
-        phoenix_embedded_base_code/Module/Motor/Lk/dev_motor_lk.c
-        phoenix_embedded_base_code/Module/Motor/RobStride/dev_motor_rs.c
-        phoenix_embedded_base_code/Module/Motor/Unitree/dev_motor_unitree.c
-        phoenix_embedded_base_code/Module/Referee/dev_referee.c
-        # phoenix_embedded_base_code/Module/Referee/dev_referee_ui.c
-        # phoenix_embedded_base_code/Module/SEGGER/dev_segger.c
-        # phoenix_embedded_base_code/Module/SEGGER/Jlink_RTT/SEGGER_RTT.c
-        phoenix_embedded_base_code/Module/Servo/dev_servo.c
-        UserFile/Application/ChassisTask/ChassisTask.c
-
+    ${PHOENIX_LIB_SRC}
+    ${USER_SRC}
 )
 
-# Add include paths
 target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
-    # Add user defined include paths
-        DSP_LIB/Include
-
-        phoenix_embedded_base_code/Algorithm/Chassis_calc
-        phoenix_embedded_base_code/Algorithm/Crc
-        phoenix_embedded_base_code/Algorithm/Fliters
-        phoenix_embedded_base_code/Algorithm/Kalman
-        phoenix_embedded_base_code/Algorithm/Madgwick
-        phoenix_embedded_base_code/Algorithm/Mahony
-        phoenix_embedded_base_code/Algorithm/Pid
-        phoenix_embedded_base_code/Algorithm/SMC
-
-        phoenix_embedded_base_code/Application
-
-        phoenix_embedded_base_code/Bsp/Can
-        phoenix_embedded_base_code/Bsp/DWT
-        # phoenix_embedded_base_code/Bsp/Exti
-        phoenix_embedded_base_code/Bsp/Fdcan
-        phoenix_embedded_base_code/Bsp/GPIO
-        phoenix_embedded_base_code/Bsp/I2c
-        phoenix_embedded_base_code/Bsp/Log
-        phoenix_embedded_base_code/Bsp/PWM
-        phoenix_embedded_base_code/Bsp/SPI
-        #vphoenix_embedded_base_code/Bsp/Tim
-        phoenix_embedded_base_code/Bsp/Uart
-
-        phoenix_embedded_base_code/Module/BMI088
-        phoenix_embedded_base_code/Module/Buzzer
-        # phoenix_embedded_base_code/Module/Com_System
-        phoenix_embedded_base_code/Module/Daemon
-        phoenix_embedded_base_code/Module/Dr16
-        phoenix_embedded_base_code/Module/Et08a
-        phoenix_embedded_base_code/Module/Ist8310
-        phoenix_embedded_base_code/Module/Led
-        # phoenix_embedded_base_code/Module/Minipc
-        phoenix_embedded_base_code/Module/Motor/Bm
-        phoenix_embedded_base_code/Module/Motor/Dji
-        phoenix_embedded_base_code/Module/Motor/Dm
-        phoenix_embedded_base_code/Module/Motor/Lk
-        phoenix_embedded_base_code/Module/Motor/RobStride
-        phoenix_embedded_base_code/Module/Motor/Unitree
-        phoenix_embedded_base_code/Module/Referee
-        phoenix_embedded_base_code/Module/SEGGER
-        phoenix_embedded_base_code/Module/SEGGER/Jlink_RTT
-        phoenix_embedded_base_code/Module/Servo
-
-        UserFile
+    ${PHOENIX_LIB_INC}
+    ${USER_INC}
 )
 
 # Add project symbols (macros)
@@ -154,9 +223,16 @@ target_compile_definitions(${CMAKE_PROJECT_NAME} PRIVATE
 # Remove wrong libob.a library dependency when using cpp files
 list(REMOVE_ITEM CMAKE_C_IMPLICIT_LINK_LIBRARIES ob)
 
+# Link directories setup
+# （CMSIS-DSP 的 .a 库路径在 cmake/stm32cubemx/CMakeLists.txt 里已经加过了）
+target_link_directories(${CMAKE_PROJECT_NAME} PRIVATE
+    # Add user defined library search paths
+)
+
 # Add linked libraries
 target_link_libraries(${CMAKE_PROJECT_NAME}
     stm32cubemx
 
     # Add user defined libraries
+    m       # libm：Jelly_UI 用到 sinf/round/fabsf 等浮点数学函数
 )

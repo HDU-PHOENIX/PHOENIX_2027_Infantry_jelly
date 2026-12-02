@@ -1,0 +1,17 @@
+E:/Sand_Box/deepseek/tmp/PHOENIX_2027_Infantry_guodong_down/UserFile/Jelly_UI/UI/chassis_ui.c:19:17:status_color	0	static
+E:/Sand_Box/deepseek/tmp/PHOENIX_2027_Infantry_guodong_down/UserFile/Jelly_UI/UI/chassis_ui.c:9:16:encode_float	16	static
+E:/Sand_Box/deepseek/tmp/PHOENIX_2027_Infantry_guodong_down/UserFile/Jelly_UI/UI/chassis_ui.c:29:13:set_mode	16	static
+E:/Sand_Box/deepseek/tmp/PHOENIX_2027_Infantry_guodong_down/UserFile/Jelly_UI/UI/chassis_ui.c:36:6:ChassisUI_Init	8	static
+E:/Sand_Box/deepseek/tmp/PHOENIX_2027_Infantry_guodong_down/UserFile/Jelly_UI/UI/chassis_ui.c:58:6:ChassisUI_SetCapPercent	4	static
+E:/Sand_Box/deepseek/tmp/PHOENIX_2027_Infantry_guodong_down/UserFile/Jelly_UI/UI/chassis_ui.c:70:6:ChassisUI_SetSpeed	8	static
+E:/Sand_Box/deepseek/tmp/PHOENIX_2027_Infantry_guodong_down/UserFile/Jelly_UI/UI/chassis_ui.c:81:6:ChassisUI_SetPowerUsage	24	static
+E:/Sand_Box/deepseek/tmp/PHOENIX_2027_Infantry_guodong_down/UserFile/Jelly_UI/UI/chassis_ui.c:103:6:ChassisUI_SetPitch	8	static
+E:/Sand_Box/deepseek/tmp/PHOENIX_2027_Infantry_guodong_down/UserFile/Jelly_UI/UI/chassis_ui.c:113:6:ChassisUI_SetHeading	24	static
+E:/Sand_Box/deepseek/tmp/PHOENIX_2027_Infantry_guodong_down/UserFile/Jelly_UI/UI/chassis_ui.c:131:6:ChassisUI_SetChassisMode	8	static
+E:/Sand_Box/deepseek/tmp/PHOENIX_2027_Infantry_guodong_down/UserFile/Jelly_UI/UI/chassis_ui.c:139:6:ChassisUI_SetCapMode	8	static
+E:/Sand_Box/deepseek/tmp/PHOENIX_2027_Infantry_guodong_down/UserFile/Jelly_UI/UI/chassis_ui.c:147:6:ChassisUI_SetShootMode	8	static
+E:/Sand_Box/deepseek/tmp/PHOENIX_2027_Infantry_guodong_down/UserFile/Jelly_UI/UI/chassis_ui.c:155:6:ChassisUI_SetDriveStatus	16	static
+E:/Sand_Box/deepseek/tmp/PHOENIX_2027_Infantry_guodong_down/UserFile/Jelly_UI/UI/chassis_ui.c:167:6:ChassisUI_SetDeviceStatus	16	static
+E:/Sand_Box/deepseek/tmp/PHOENIX_2027_Infantry_guodong_down/UserFile/Jelly_UI/UI/chassis_ui.c:179:6:ChassisUI_SetPitch2Status	8	static
+E:/Sand_Box/deepseek/tmp/PHOENIX_2027_Infantry_guodong_down/UserFile/Jelly_UI/UI/chassis_ui.c:189:6:ChassisUI_Start	16	static
+E:/Sand_Box/deepseek/tmp/PHOENIX_2027_Infantry_guodong_down/UserFile/Jelly_UI/UI/chassis_ui.c:204:6:ChassisUI_RefreshNext	16	static

@@ -19,7 +19,7 @@
 #define M_PI 3.1415926f
 #endif
 //遥控器灵敏度
-#define SENSITIVITY (0.01f/660.0f)
+#define GIMBAL_SENSITIVITY (0.01f/660.0f)
 //小pitch限位
 #define SMALL_PITCH_LIMIT_UP 3.1f           //小pitch上限
 #define SMALL_PITCH_LIMIT_DOWN 2.00f         //小pitch下限

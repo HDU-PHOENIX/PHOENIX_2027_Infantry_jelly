@@ -174,8 +174,8 @@ static bool gimbal_control_fun(gimbal_message_s *gimbal_message, rm_massage_s *r
         {
             gimbal_message->big_pitch.target_position = BIG_PITCH_NORMAL_POSITION;
             shortest_way_find(gimbal_message->big_pitch.now_position, &gimbal_message->big_pitch.target_position);
-            gimbal_message->yaw.target_position += *rm_massage->rx * SENSITIVITY;
-            gimbal_message->small_pitch.target_position += *rm_massage->ry * SENSITIVITY;
+            gimbal_message->yaw.target_position += *rm_massage->rx * GIMBAL_SENSITIVITY;
+            gimbal_message->small_pitch.target_position += *rm_massage->ry * GIMBAL_SENSITIVITY;
 
             if (gimbal_message->small_pitch.target_position > SMALL_PITCH_LIMIT_UP)
                 gimbal_message->small_pitch.target_position = SMALL_PITCH_LIMIT_UP;
@@ -188,7 +188,7 @@ static bool gimbal_control_fun(gimbal_message_s *gimbal_message, rm_massage_s *r
     }
     if (gimbal_message->gimbal_mode == GIMBAL_FOLD)     //折叠时yaw轴设置死区
     {
-        gimbal_message->yaw.target_position += *rm_massage->rx * SENSITIVITY;
+        gimbal_message->yaw.target_position += *rm_massage->rx * GIMBAL_SENSITIVITY;
         gimbal_yaw_limit_fun(gimbal_message);
         gimbal_pitch_fold_fun(gimbal_message, Quater);
         gimbal_message->gimbal_fold_state = false;

@@ -1,6 +1,6 @@
-E:/rm1/active/jelly/PHOENIX_2027_Infantry_jelly/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Module/Ist8310/dev_ist_8310.c:18:6:delay_us	24	static
-E:/rm1/active/jelly/PHOENIX_2027_Infantry_jelly/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Module/Ist8310/dev_ist_8310.c:24:6:delay_ms	16	static
-E:/rm1/active/jelly/PHOENIX_2027_Infantry_jelly/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Module/Ist8310/dev_ist_8310.c:57:13:IST8310Decode	32	static
-E:/rm1/active/jelly/PHOENIX_2027_Infantry_jelly/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Module/Ist8310/dev_ist_8310.c:74:13:IST8310StartTransfer	32	static
-E:/rm1/active/jelly/PHOENIX_2027_Infantry_jelly/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Module/Ist8310/dev_ist_8310.c:91:20:Ist8310Init	40	static
-E:/rm1/active/jelly/PHOENIX_2027_Infantry_jelly/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Module/Ist8310/dev_ist_8310.c:142:6:IstRead_mem	24	static
+E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Module/Ist8310/dev_ist_8310.c:18:6:delay_us	24	static
+E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Module/Ist8310/dev_ist_8310.c:24:6:delay_ms	16	static
+E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Module/Ist8310/dev_ist_8310.c:57:13:IST8310Decode	32	static
+E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Module/Ist8310/dev_ist_8310.c:74:13:IST8310StartTransfer	32	static
+E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Module/Ist8310/dev_ist_8310.c:91:20:Ist8310Init	40	static
+E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Module/Ist8310/dev_ist_8310.c:142:6:IstRead_mem	24	static

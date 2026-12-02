@@ -1,5 +1,5 @@
-E:/rm1/active/jelly/PHOENIX_2027_Infantry_jelly/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Module/Daemon/dev_daemon.c:15:20:Daemon_Register	24	static
-E:/rm1/active/jelly/PHOENIX_2027_Infantry_jelly/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Module/Daemon/dev_daemon.c:35:6:Daemon_Start	24	static
-E:/rm1/active/jelly/PHOENIX_2027_Infantry_jelly/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Module/Daemon/dev_daemon.c:52:6:Daemon_Feed	24	static
-E:/rm1/active/jelly/PHOENIX_2027_Infantry_jelly/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Module/Daemon/dev_daemon.c:73:6:Daemon_Reload	16	static
-E:/rm1/active/jelly/PHOENIX_2027_Infantry_jelly/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Module/Daemon/dev_daemon.c:88:6:Daemon_Step	24	static
+E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Module/Daemon/dev_daemon.c:15:20:Daemon_Register	24	static
+E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Module/Daemon/dev_daemon.c:35:6:Daemon_Start	24	static
+E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Module/Daemon/dev_daemon.c:52:6:Daemon_Feed	24	static
+E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Module/Daemon/dev_daemon.c:73:6:Daemon_Reload	16	static
+E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_down/phoenix_embedded_base_code/Module/Daemon/dev_daemon.c:88:6:Daemon_Step	24	static

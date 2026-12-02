@@ -4,6 +4,7 @@
 
 #include "GimbalTask.h"
 #include "Gimbal_fun.h"
+#include "BoardCom.h"
 
 #include "dev_dr16.h"
 #include "dev_et08a.h"
@@ -13,7 +14,7 @@
 #include "cmsis_os.h"
 #include "usb_device.h"
 
-//*****云台电机config区*****//
+//***** 云台电机config区 *****//
 //yaw轴config
 static DmMotorInitConfig_s yaw_config = {
     .topic_name = "yaw",
@@ -104,6 +105,14 @@ static RsMotorInitConfig_s small_pitch_config = {
     }
 };
 
+//***** 板间通讯config区 *****//
+CanInitConfig_s up_com_config = {
+    .topic_name = "UP_COM",
+    .can_number = 2,
+    .rx_id = 0x98,
+    .tx_id = 0x99,
+};
+
 //*****变量instance声明区*****//
 static DmMotorInstance_s *yaw_instance;
 static DmMotorInstance_s *big_pitch_instance;
@@ -117,6 +126,7 @@ Et08aInstance_s *et08a_instance;
 gimbal_message_s *gimbal_message;
 rm_massage_s *rm_massage;
 extern quaternions_struct_t Quater;
+ComInstance_s *up_instance;
 
 void GimbalTask(void const * argument)
 {
@@ -138,6 +148,8 @@ void GimbalTask(void const * argument)
     gimbal_message = gimbal_register_fun(yaw_instance, big_pitch_instance, small_pitch_instance);
     //遥控器归一化注册
     rm_massage = rm_register_fun(et08a_instance);
+    //板间通讯注册
+    up_instance = Com_Register(&up_com_config);
 
     /* Infinite loop */
     for(;;)
@@ -147,7 +159,7 @@ void GimbalTask(void const * argument)
         };
 
         gimbal_fun(gimbal_message, rm_massage, Quater); //得到目标值
-        //*****电机控制*****//
+        //***** 电机控制 *****//
         //yaw轴
         if (gimbal_message->yaw.gimbal_motor_state == 0)
         {
@@ -204,6 +216,23 @@ void GimbalTask(void const * argument)
             }
         }
         Motor_RS_Transmit(small_pitch_instance);
+        //***** 底盘控制 *****//
+        switch (*rm_massage->sb)
+        {
+        case 1:
+            up_instance->up_com_instance->ChassisMode = COM_CHASSIS_NORMAL;
+            break;
+        case 3:
+        case 2:
+            up_instance->up_com_instance->ChassisMode = COM_CHASSIS_FOLLOW_GIMBAL;
+            break;
+        default:
+            up_instance->up_com_instance->ChassisMode = COM_CHASSIS_DISABLE;
+            break;
+        }
+        up_instance->up_com_instance->vx = CHASSIS_SENSITIVITY * (float)(*rm_massage->lx);
+        up_instance->up_com_instance->vy = CHASSIS_SENSITIVITY * (float)(*rm_massage->ly);
+        Com_Encode(up_instance);
 
         osDelay(1);
     }
