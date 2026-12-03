@@ -1,7 +1,7 @@
-E:/Sand_Box/deepseek/tmp/PHOENIX_2027_Infantry_guodong_down/build/Debug/CMakeFiles/PHOENIX_2027_Infantry_guodong_down.dir
-E:/Sand_Box/deepseek/tmp/PHOENIX_2027_Infantry_guodong_down/build/Debug/CMakeFiles/edit_cache.dir
-E:/Sand_Box/deepseek/tmp/PHOENIX_2027_Infantry_guodong_down/build/Debug/CMakeFiles/rebuild_cache.dir
-E:/Sand_Box/deepseek/tmp/PHOENIX_2027_Infantry_guodong_down/build/Debug/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir
-E:/Sand_Box/deepseek/tmp/PHOENIX_2027_Infantry_guodong_down/build/Debug/cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir
-E:/Sand_Box/deepseek/tmp/PHOENIX_2027_Infantry_guodong_down/build/Debug/cmake/stm32cubemx/CMakeFiles/edit_cache.dir
-E:/Sand_Box/deepseek/tmp/PHOENIX_2027_Infantry_guodong_down/build/Debug/cmake/stm32cubemx/CMakeFiles/rebuild_cache.dir
+E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_down/build/Debug/CMakeFiles/PHOENIX_2027_Infantry_guodong_down.dir
+E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_down/build/Debug/CMakeFiles/edit_cache.dir
+E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_down/build/Debug/CMakeFiles/rebuild_cache.dir
+E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_down/build/Debug/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir
+E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_down/build/Debug/cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir
+E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_down/build/Debug/cmake/stm32cubemx/CMakeFiles/edit_cache.dir
+E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_down/build/Debug/cmake/stm32cubemx/CMakeFiles/rebuild_cache.dir

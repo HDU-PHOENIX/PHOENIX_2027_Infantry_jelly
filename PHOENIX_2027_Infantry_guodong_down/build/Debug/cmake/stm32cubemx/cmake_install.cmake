@@ -1,4 +1,4 @@
-# Install script for directory: E:/Sand_Box/deepseek/tmp/PHOENIX_2027_Infantry_guodong_down/cmake/stm32cubemx
+# Install script for directory: E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_down/cmake/stm32cubemx
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
@@ -40,6 +40,6 @@ endif()
 string(REPLACE ";" "\n" CMAKE_INSTALL_MANIFEST_CONTENT
        "${CMAKE_INSTALL_MANIFEST_FILES}")
 if(CMAKE_INSTALL_LOCAL_ONLY)
-  file(WRITE "E:/Sand_Box/deepseek/tmp/PHOENIX_2027_Infantry_guodong_down/build/Debug/cmake/stm32cubemx/install_local_manifest.txt"
+  file(WRITE "E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_down/build/Debug/cmake/stm32cubemx/install_local_manifest.txt"
      "${CMAKE_INSTALL_MANIFEST_CONTENT}")
 endif()

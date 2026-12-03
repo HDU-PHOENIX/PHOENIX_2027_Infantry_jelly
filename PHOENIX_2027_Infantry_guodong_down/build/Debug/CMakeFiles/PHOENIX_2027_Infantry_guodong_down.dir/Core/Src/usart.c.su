@@ -1,5 +1,5 @@
-E:/Sand_Box/deepseek/tmp/PHOENIX_2027_Infantry_guodong_down/Core/Src/usart.c:35:6:MX_USART1_UART_Init	8	static
-E:/Sand_Box/deepseek/tmp/PHOENIX_2027_Infantry_guodong_down/Core/Src/usart.c:64:6:MX_USART3_UART_Init	8	static
-E:/Sand_Box/deepseek/tmp/PHOENIX_2027_Infantry_guodong_down/Core/Src/usart.c:93:6:MX_USART6_UART_Init	8	static
-E:/Sand_Box/deepseek/tmp/PHOENIX_2027_Infantry_guodong_down/Core/Src/usart.c:121:6:HAL_UART_MspInit	64	static
-E:/Sand_Box/deepseek/tmp/PHOENIX_2027_Infantry_guodong_down/Core/Src/usart.c:250:6:HAL_UART_MspDeInit	16	static
+E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_down/Core/Src/usart.c:35:6:MX_USART1_UART_Init	8	static
+E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_down/Core/Src/usart.c:64:6:MX_USART3_UART_Init	8	static
+E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_down/Core/Src/usart.c:93:6:MX_USART6_UART_Init	8	static
+E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_down/Core/Src/usart.c:121:6:HAL_UART_MspInit	64	static
+E:/RM/PHOENIX_2027_Infantry_guodong/PHOENIX_2027_Infantry_guodong_down/Core/Src/usart.c:250:6:HAL_UART_MspDeInit	16	static
