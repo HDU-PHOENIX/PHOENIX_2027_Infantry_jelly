@@ -6,7 +6,7 @@
 #define PHOENIX_2027_INFANTRY_GUODONG_BOARDCOM_H
 #include "bsp_can.h"
 
-# define DOWN_BOARD
+# define UP_BOARD
 
 //存活状态枚举
 typedef enum
@@ -47,6 +47,10 @@ typedef struct
     CanInstance_s *can_instance;
     Up_ComMessage_s *up_com_instance;
     Down_ComMessage_s *down_com_instance;
+
+    /* 通讯统计（调试用，不影响通讯逻辑） */
+    uint32_t tx_cnt;        // 发送帧计数
+    uint32_t rx_cnt;        // 接收帧计数
 }ComInstance_s;
 
 ComInstance_s *Com_Register(CanInitConfig_s *config);

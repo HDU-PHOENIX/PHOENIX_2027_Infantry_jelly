@@ -5,6 +5,7 @@
 #include "GimbalTask.h"
 #include "Gimbal_fun.h"
 #include "BoardCom.h"
+#include "bsp_log.h"
 
 #include "dev_dr16.h"
 #include "dev_et08a.h"
@@ -150,6 +151,10 @@ void GimbalTask(void const * argument)
     rm_massage = rm_register_fun(et08a_instance);
     //板间通讯注册
     up_instance = Com_Register(&up_com_config);
+    if (up_instance == NULL || up_instance->up_com_instance == NULL)
+    {
+        Log_Error("UP_COM register failed, board com disabled");
+    }
 
     /* Infinite loop */
     for(;;)
@@ -216,23 +221,27 @@ void GimbalTask(void const * argument)
             }
         }
         Motor_RS_Transmit(small_pitch_instance);
-        //***** 底盘控制 *****//
-        switch (*rm_massage->sb)
+        //***** 底盘控制（发给下板） *****//
+        if (up_instance != NULL && up_instance->up_com_instance != NULL)
         {
-        case 1:
-            up_instance->up_com_instance->ChassisMode = COM_CHASSIS_NORMAL;
-            break;
-        case 3:
-        case 2:
-            up_instance->up_com_instance->ChassisMode = COM_CHASSIS_FOLLOW_GIMBAL;
-            break;
-        default:
-            up_instance->up_com_instance->ChassisMode = COM_CHASSIS_DISABLE;
-            break;
+            up_instance->up_com_instance->RobotState = ROBOT_ALIVE;   // 本板存活，下板据此判断上板在线
+            switch (*rm_massage->sb)
+            {
+            case 1:
+                up_instance->up_com_instance->ChassisMode = COM_CHASSIS_NORMAL;
+                break;
+            case 3:
+            case 2:
+                up_instance->up_com_instance->ChassisMode = COM_CHASSIS_FOLLOW_GIMBAL;
+                break;
+            default:
+                up_instance->up_com_instance->ChassisMode = COM_CHASSIS_DISABLE;
+                break;
+            }
+            up_instance->up_com_instance->vx = CHASSIS_SENSITIVITY * (float)(*rm_massage->lx);
+            up_instance->up_com_instance->vy = CHASSIS_SENSITIVITY * (float)(*rm_massage->ly);
+            Com_Encode(up_instance);
         }
-        up_instance->up_com_instance->vx = CHASSIS_SENSITIVITY * (float)(*rm_massage->lx);
-        up_instance->up_com_instance->vy = CHASSIS_SENSITIVITY * (float)(*rm_massage->ly);
-        Com_Encode(up_instance);
 
         osDelay(1);
     }
