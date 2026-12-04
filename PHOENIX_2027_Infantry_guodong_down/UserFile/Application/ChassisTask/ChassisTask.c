@@ -41,17 +41,17 @@ ChassisInitConfig_s chassis_config = {
         .id = 1,
         .can_config = {
             .can_number = 1,
-            .rx_id = 0x205,
-            .tx_id = 0x1FF
+            .rx_id = 0x201,
+            .tx_id = 0x200
         },
         .reduction_ratio = 19.2032f,
         .velocity_pid_config = {
-            .kp = 0.0f,
-            .ki = 0.0f,
+            .kp = 120.0f,
+            .ki = 0.3f,
             .kd = 0.0f,
             .angle_max = 0.0f,
-            .i_max = 0.0f,
-            .out_max = 0.0f,
+            .i_max = 3000.0f,
+            .out_max = 16000.0f,
         },
     },
     .motor_config[1] = {
@@ -61,17 +61,17 @@ ChassisInitConfig_s chassis_config = {
         .id = 2,
         .can_config = {
             .can_number = 1,
-            .rx_id = 0x206,
-            .tx_id = 0x1FF
+            .rx_id = 0x202,
+            .tx_id = 0x200
         },
         .reduction_ratio = 19.2032f,
         .velocity_pid_config = {
-            .kp = 0.0f,
-            .ki = 0.0f,
+            .kp = 120.0f,
+            .ki = 0.3f,
             .kd = 0.0f,
             .angle_max = 0.0f,
-            .i_max = 0.0f,
-            .out_max = 0.0f,
+            .i_max = 3000.0f,
+            .out_max = 16000.0f,
         },
     },
     .motor_config[2] = {
@@ -81,17 +81,17 @@ ChassisInitConfig_s chassis_config = {
         .id = 3,
         .can_config = {
             .can_number = 1,
-            .rx_id = 0x207,
-            .tx_id = 0x1FF
+            .rx_id = 0x203,
+            .tx_id = 0x200
         },
         .reduction_ratio = 19.2032f,
         .velocity_pid_config = {
-            .kp = 0.0f,
-            .ki = 0.0f,
+            .kp = 120.0f,
+            .ki = 0.3f,
             .kd = 0.0f,
             .angle_max = 0.0f,
-            .i_max = 0.0f,
-            .out_max = 0.0f,
+            .i_max = 3000.0f,
+            .out_max = 16000.0f,
         },
     },
     .motor_config[3] = {
@@ -101,17 +101,17 @@ ChassisInitConfig_s chassis_config = {
         .id = 4,
         .can_config = {
             .can_number = 1,
-            .rx_id = 0x208,
-            .tx_id = 0x1FF
+            .rx_id = 0x204,
+            .tx_id = 0x200
         },
         .reduction_ratio = 19.2032f,
         .velocity_pid_config = {
-            .kp = 0.0f,
-            .ki = 0.0f,
+            .kp = 120.0f,
+            .ki = 0.3f,
             .kd = 0.0f,
             .angle_max = 0.0f,
-            .i_max = 0.0f,
-            .out_max = 0.0f,
+            .i_max = 3000.0f,
+            .out_max = 16000.0f,
         },
     },
     .gimbal_follow_pid_config = {
@@ -154,7 +154,6 @@ void ChassisTask(void const * argument)
     down_instance = Com_Register(&down_com_config);
     for (;;)
     {
-
         if(Referee != NULL && Referee->uart_instance != NULL)
         {
             chassis_instance->Chassis_power_limit = Referee->origin_data.ext_robot_status.chassis_power_limit;
