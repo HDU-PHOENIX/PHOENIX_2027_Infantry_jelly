@@ -14811,54 +14811,54 @@ LOAD linker stubs
  .debug_line    0x00028f82      0x168 C:/ST/STM32CubeCLT_1.22.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard\libg_nano.a(libc_a-init.o)
  .debug_line    0x000290ea      0x202 C:/ST/STM32CubeCLT_1.22.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard\libg_nano.a(libc_a-memcpy-stub.o)
 
-.debug_str      0x00000000    0xde449
- .debug_str     0x00000000    0xde449 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32f4xx.c.obj
+.debug_str      0x00000000    0xde447
+ .debug_str     0x00000000    0xde447 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32f4xx.c.obj
                               0xc9097 (size before relaxing)
- .debug_str     0x000de449    0xca421 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim.c.obj
- .debug_str     0x000de449    0xc9c2d cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim_ex.c.obj
- .debug_str     0x000de449    0xc9791 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_can.c.obj
- .debug_str     0x000de449    0xc94cb cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc.c.obj
- .debug_str     0x000de449    0xc9212 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_gpio.c.obj
- .debug_str     0x000de449    0xc94b1 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma.c.obj
- .debug_str     0x000de449    0xc9997 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_cortex.c.obj
- .debug_str     0x000de449    0xc9c1b cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal.c.obj
- .debug_str     0x000de449    0xca0b5 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2c.c.obj
- .debug_str     0x000de449    0xc9955 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c.obj
- .debug_str     0x000de449    0xc9aac cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_uart.c.obj
- .debug_str     0x000de449     0xa5f1 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/list.c.obj
- .debug_str     0x000de449     0xcb39 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
- .debug_str     0x000de449     0xe626 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c.obj
- .debug_str     0x000de449     0xaf33 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.obj
- .debug_str     0x000de449     0x8841 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/port.c.obj
- .debug_str     0x000de449    0xcf88a CMakeFiles/PHOENIX_2027_Infantry_guodong_down.dir/Core/Src/main.c.obj
- .debug_str     0x000de449    0xc9022 CMakeFiles/PHOENIX_2027_Infantry_guodong_down.dir/Core/Src/gpio.c.obj
- .debug_str     0x000de449    0xcf2b3 CMakeFiles/PHOENIX_2027_Infantry_guodong_down.dir/Core/Src/freertos.c.obj
- .debug_str     0x000de449    0xc98fb CMakeFiles/PHOENIX_2027_Infantry_guodong_down.dir/Core/Src/can.c.obj
- .debug_str     0x000de449    0xc953f CMakeFiles/PHOENIX_2027_Infantry_guodong_down.dir/Core/Src/dma.c.obj
- .debug_str     0x000de449    0xc961c CMakeFiles/PHOENIX_2027_Infantry_guodong_down.dir/Core/Src/i2c.c.obj
- .debug_str     0x000de449    0xc95af CMakeFiles/PHOENIX_2027_Infantry_guodong_down.dir/Core/Src/spi.c.obj
- .debug_str     0x000de449    0xc9724 CMakeFiles/PHOENIX_2027_Infantry_guodong_down.dir/Core/Src/tim.c.obj
- .debug_str     0x000de449    0xc9b4e CMakeFiles/PHOENIX_2027_Infantry_guodong_down.dir/Core/Src/usart.c.obj
- .debug_str     0x000de449    0xc9a92 CMakeFiles/PHOENIX_2027_Infantry_guodong_down.dir/Core/Src/stm32f4xx_it.c.obj
- .debug_str     0x000de449    0xc952f CMakeFiles/PHOENIX_2027_Infantry_guodong_down.dir/Core/Src/stm32f4xx_hal_msp.c.obj
- .debug_str     0x000de449    0xc9bca CMakeFiles/PHOENIX_2027_Infantry_guodong_down.dir/Core/Src/stm32f4xx_hal_timebase_tim.c.obj
- .debug_str     0x000de449       0xcc CMakeFiles/PHOENIX_2027_Infantry_guodong_down.dir/startup_stm32f407xx.s.obj
- .debug_str     0x000de449    0xcff70 CMakeFiles/PHOENIX_2027_Infantry_guodong_down.dir/phoenix_embedded_base_code/Algorithm/Chassis_calc/alg_chassis_calc.c.obj
- .debug_str     0x000de449    0xcbbe5 CMakeFiles/PHOENIX_2027_Infantry_guodong_down.dir/phoenix_embedded_base_code/Algorithm/Crc/alg_crc.c.obj
- .debug_str     0x000de449     0xa746 CMakeFiles/PHOENIX_2027_Infantry_guodong_down.dir/phoenix_embedded_base_code/Algorithm/Pid/alg_pid.c.obj
- .debug_str     0x000de449    0xcf2c4 CMakeFiles/PHOENIX_2027_Infantry_guodong_down.dir/phoenix_embedded_base_code/Bsp/Can/bsp_can.c.obj
- .debug_str     0x000de449    0xcf2df CMakeFiles/PHOENIX_2027_Infantry_guodong_down.dir/phoenix_embedded_base_code/Bsp/Uart/bsp_uart.c.obj
- .debug_str     0x000de449    0xcfc27 CMakeFiles/PHOENIX_2027_Infantry_guodong_down.dir/phoenix_embedded_base_code/Module/Motor/Dji/dev_motor_dji.c.obj
- .debug_str     0x000de449    0xd2d19 CMakeFiles/PHOENIX_2027_Infantry_guodong_down.dir/phoenix_embedded_base_code/Module/Motor/Dm/dev_motor_dm.c.obj
- .debug_str     0x000de449    0xd15e6 CMakeFiles/PHOENIX_2027_Infantry_guodong_down.dir/phoenix_embedded_base_code/Module/Referee/dev_referee.c.obj
- .debug_str     0x000de449    0xd443a CMakeFiles/PHOENIX_2027_Infantry_guodong_down.dir/UserFile/Application/ChassisTask/ChassisTask.c.obj
- .debug_str     0x000de449    0xcf1fe CMakeFiles/PHOENIX_2027_Infantry_guodong_down.dir/UserFile/Bsp/BoardCom/BoardCom.c.obj
- .debug_str     0x000de449      0x7b4 C:/ST/STM32CubeCLT_1.22.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard\libg_nano.a(libc_a-findfp.o)
- .debug_str     0x000de449      0x211 C:/ST/STM32CubeCLT_1.22.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard\libg_nano.a(libc_a-memset.o)
- .debug_str     0x000de449      0x531 C:/ST/STM32CubeCLT_1.22.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard\libg_nano.a(libc_a-impure.o)
- .debug_str     0x000de449      0x52b C:/ST/STM32CubeCLT_1.22.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard\libg_nano.a(libc_a-errno.o)
- .debug_str     0x000de449      0x272 C:/ST/STM32CubeCLT_1.22.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard\libg_nano.a(libc_a-init.o)
- .debug_str     0x000de449      0x22f C:/ST/STM32CubeCLT_1.22.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard\libg_nano.a(libc_a-memcpy-stub.o)
+ .debug_str     0x000de447    0xca421 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim.c.obj
+ .debug_str     0x000de447    0xc9c2d cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_tim_ex.c.obj
+ .debug_str     0x000de447    0xc9791 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_can.c.obj
+ .debug_str     0x000de447    0xc94cb cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc.c.obj
+ .debug_str     0x000de447    0xc9212 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_gpio.c.obj
+ .debug_str     0x000de447    0xc94b1 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma.c.obj
+ .debug_str     0x000de447    0xc9997 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_cortex.c.obj
+ .debug_str     0x000de447    0xc9c1b cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal.c.obj
+ .debug_str     0x000de447    0xca0b5 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2c.c.obj
+ .debug_str     0x000de447    0xc9955 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c.obj
+ .debug_str     0x000de447    0xc9aac cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_uart.c.obj
+ .debug_str     0x000de447     0xa5f1 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/list.c.obj
+ .debug_str     0x000de447     0xcb39 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/tasks.c.obj
+ .debug_str     0x000de447     0xe626 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c.obj
+ .debug_str     0x000de447     0xaf33 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c.obj
+ .debug_str     0x000de447     0x8841 cmake/stm32cubemx/CMakeFiles/FreeRTOS.dir/__/__/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/port.c.obj
+ .debug_str     0x000de447    0xcf88a CMakeFiles/PHOENIX_2027_Infantry_guodong_down.dir/Core/Src/main.c.obj
+ .debug_str     0x000de447    0xc9022 CMakeFiles/PHOENIX_2027_Infantry_guodong_down.dir/Core/Src/gpio.c.obj
+ .debug_str     0x000de447    0xcf2b3 CMakeFiles/PHOENIX_2027_Infantry_guodong_down.dir/Core/Src/freertos.c.obj
+ .debug_str     0x000de447    0xc98fb CMakeFiles/PHOENIX_2027_Infantry_guodong_down.dir/Core/Src/can.c.obj
+ .debug_str     0x000de447    0xc953f CMakeFiles/PHOENIX_2027_Infantry_guodong_down.dir/Core/Src/dma.c.obj
+ .debug_str     0x000de447    0xc961c CMakeFiles/PHOENIX_2027_Infantry_guodong_down.dir/Core/Src/i2c.c.obj
+ .debug_str     0x000de447    0xc95af CMakeFiles/PHOENIX_2027_Infantry_guodong_down.dir/Core/Src/spi.c.obj
+ .debug_str     0x000de447    0xc9724 CMakeFiles/PHOENIX_2027_Infantry_guodong_down.dir/Core/Src/tim.c.obj
+ .debug_str     0x000de447    0xc9b4e CMakeFiles/PHOENIX_2027_Infantry_guodong_down.dir/Core/Src/usart.c.obj
+ .debug_str     0x000de447    0xc9a92 CMakeFiles/PHOENIX_2027_Infantry_guodong_down.dir/Core/Src/stm32f4xx_it.c.obj
+ .debug_str     0x000de447    0xc952f CMakeFiles/PHOENIX_2027_Infantry_guodong_down.dir/Core/Src/stm32f4xx_hal_msp.c.obj
+ .debug_str     0x000de447    0xc9bca CMakeFiles/PHOENIX_2027_Infantry_guodong_down.dir/Core/Src/stm32f4xx_hal_timebase_tim.c.obj
+ .debug_str     0x000de447       0xcc CMakeFiles/PHOENIX_2027_Infantry_guodong_down.dir/startup_stm32f407xx.s.obj
+ .debug_str     0x000de447    0xcff70 CMakeFiles/PHOENIX_2027_Infantry_guodong_down.dir/phoenix_embedded_base_code/Algorithm/Chassis_calc/alg_chassis_calc.c.obj
+ .debug_str     0x000de447    0xcbbe5 CMakeFiles/PHOENIX_2027_Infantry_guodong_down.dir/phoenix_embedded_base_code/Algorithm/Crc/alg_crc.c.obj
+ .debug_str     0x000de447     0xa746 CMakeFiles/PHOENIX_2027_Infantry_guodong_down.dir/phoenix_embedded_base_code/Algorithm/Pid/alg_pid.c.obj
+ .debug_str     0x000de447    0xcf2c4 CMakeFiles/PHOENIX_2027_Infantry_guodong_down.dir/phoenix_embedded_base_code/Bsp/Can/bsp_can.c.obj
+ .debug_str     0x000de447    0xcf2df CMakeFiles/PHOENIX_2027_Infantry_guodong_down.dir/phoenix_embedded_base_code/Bsp/Uart/bsp_uart.c.obj
+ .debug_str     0x000de447    0xcfc27 CMakeFiles/PHOENIX_2027_Infantry_guodong_down.dir/phoenix_embedded_base_code/Module/Motor/Dji/dev_motor_dji.c.obj
+ .debug_str     0x000de447    0xd2d19 CMakeFiles/PHOENIX_2027_Infantry_guodong_down.dir/phoenix_embedded_base_code/Module/Motor/Dm/dev_motor_dm.c.obj
+ .debug_str     0x000de447    0xd15e6 CMakeFiles/PHOENIX_2027_Infantry_guodong_down.dir/phoenix_embedded_base_code/Module/Referee/dev_referee.c.obj
+ .debug_str     0x000de447    0xd443a CMakeFiles/PHOENIX_2027_Infantry_guodong_down.dir/UserFile/Application/ChassisTask/ChassisTask.c.obj
+ .debug_str     0x000de447    0xcf1fc CMakeFiles/PHOENIX_2027_Infantry_guodong_down.dir/UserFile/Bsp/BoardCom/BoardCom.c.obj
+ .debug_str     0x000de447      0x7b4 C:/ST/STM32CubeCLT_1.22.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard\libg_nano.a(libc_a-findfp.o)
+ .debug_str     0x000de447      0x211 C:/ST/STM32CubeCLT_1.22.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard\libg_nano.a(libc_a-memset.o)
+ .debug_str     0x000de447      0x531 C:/ST/STM32CubeCLT_1.22.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard\libg_nano.a(libc_a-impure.o)
+ .debug_str     0x000de447      0x52b C:/ST/STM32CubeCLT_1.22.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard\libg_nano.a(libc_a-errno.o)
+ .debug_str     0x000de447      0x272 C:/ST/STM32CubeCLT_1.22.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard\libg_nano.a(libc_a-init.o)
+ .debug_str     0x000de447      0x22f C:/ST/STM32CubeCLT_1.22.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard\libg_nano.a(libc_a-memcpy-stub.o)
 
 .debug_frame    0x00000000     0x7b28
  .debug_frame   0x00000000       0x50 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32f4xx.c.obj
