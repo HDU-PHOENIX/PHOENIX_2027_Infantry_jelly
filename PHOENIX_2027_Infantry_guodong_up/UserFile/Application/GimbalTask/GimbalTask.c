@@ -228,7 +228,10 @@ void GimbalTask(void const * argument)
             switch (*rm_massage->sb)
             {
             case 1:
-                up_instance->up_com_instance->ChassisMode = COM_CHASSIS_NORMAL;
+                if (*rm_massage->sc == 2 || *rm_massage->sc == 3)
+                    up_instance->up_com_instance->ChassisMode = COM_CHASSIS_NORMAL;
+                else
+                    up_instance->up_com_instance->ChassisMode = COM_CHASSIS_DISABLE;
                 break;
             case 3:
             case 2:
