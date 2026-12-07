@@ -7,6 +7,13 @@
 #include "cmsis_os.h"
 #include "dev_motor_dm.h"
 #include "dev_referee.h"
+#include <math.h>
+
+static float chassisSlope(float step, float now, float target)
+{
+    const float delta = target - now;
+    return now + fminf(fmaxf(delta, -step), step);
+}
 
 //***** config区 *****//
 //裁判系统config
@@ -47,7 +54,7 @@ ChassisInitConfig_s chassis_config = {
         .reduction_ratio = 19.2032f,
         .velocity_pid_config = {
             .kp = 120.0f,
-            .ki = 0.3f,
+            .ki = 0.015f,
             .kd = 0.0f,
             .angle_max = 0.0f,
             .i_max = 3000.0f,
@@ -67,7 +74,7 @@ ChassisInitConfig_s chassis_config = {
         .reduction_ratio = 19.2032f,
         .velocity_pid_config = {
             .kp = 120.0f,
-            .ki = 0.3f,
+            .ki = 0.015f,
             .kd = 0.0f,
             .angle_max = 0.0f,
             .i_max = 3000.0f,
@@ -87,7 +94,7 @@ ChassisInitConfig_s chassis_config = {
         .reduction_ratio = 19.2032f,
         .velocity_pid_config = {
             .kp = 120.0f,
-            .ki = 0.3f,
+            .ki = 0.015f,
             .kd = 0.0f,
             .angle_max = 0.0f,
             .i_max = 3000.0f,
@@ -106,8 +113,8 @@ ChassisInitConfig_s chassis_config = {
         },
         .reduction_ratio = 19.2032f,
         .velocity_pid_config = {
-            .kp = 120.0f,
-            .ki = 0.3f,
+            .kp = 140.0f,
+            .ki = 0.045f,
             .kd = 0.0f,
             .angle_max = 0.0f,
             .i_max = 3000.0f,
@@ -141,8 +148,6 @@ DmMotorInstance_s *yaw_motor;
 RefereeInstance_s *Referee;
 ChassisInstance_s* chassis_instance;
 ComInstance_s *down_instance;
-//***** 特殊变量赋值区 *****//
-
 
 //底盘freertos函数
 void ChassisTask(void const * argument)
@@ -163,6 +168,8 @@ void ChassisTask(void const * argument)
         switch (down_instance->up_com_instance->ChassisMode)
         {
         case COM_CHASSIS_DISABLE: //失能
+            chassis_instance->Chassis_speed.Vx = 0.0f;
+            chassis_instance->Chassis_speed.Vy = 0.0f;
             Motor_Dji_SetCurrent(chassis_instance->chassis_motor[0], 0);
             Motor_Dji_SetCurrent(chassis_instance->chassis_motor[1], 0);
             Motor_Dji_SetCurrent(chassis_instance->chassis_motor[2], 0);
@@ -171,8 +178,10 @@ void ChassisTask(void const * argument)
             break;
         case COM_CHASSIS_NORMAL: //独立运动
             Chassis_Change_Mode(chassis_instance, CHASSIS_NORMAL);
-            chassis_instance->Chassis_speed.Vx = down_instance->up_com_instance->vx;
-            chassis_instance->Chassis_speed.Vy = down_instance->up_com_instance->vy;
+            chassis_instance->Chassis_speed.Vx =
+                chassisSlope(0.004f, chassis_instance->Chassis_speed.Vx, down_instance->up_com_instance->vx);
+            chassis_instance->Chassis_speed.Vy =
+                chassisSlope(0.004f, chassis_instance->Chassis_speed.Vy, down_instance->up_com_instance->vy);
             Chassis_Control(chassis_instance);
             break;
         case COM_CHASSIS_FOLLOW_GIMBAL: //跟随云台

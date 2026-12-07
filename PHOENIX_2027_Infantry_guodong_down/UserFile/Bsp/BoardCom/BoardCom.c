@@ -12,16 +12,23 @@
  *   byte0   : bit7..6 = RobotState(2bit)  bit5..3 = ChassisMode(2bit)
  *   byte1   : vx[11:4]                      ┐
  *   byte2   : (vx[3:0] << 4) | vy[11:8]     ├ 只有「上板 -> 下板」带速度，
- *   byte3   : vy[7:0]                       ┘ 12bit 无符号，映射 -10.0f ~ +10.0f
+ *   byte3   : vy[7:0]                       ┘ 12bit 无符号，线性映射 COM_VEL_MIN ~ COM_VEL_MAX
  *   byte4~7 : 保留，填 0
  * 「下板 -> 上板」只回 byte0（状态），byte1~7 填 0。
  *
- * 量程说明：±10 m/s 时一个 LSB = 20/4095 ≈ 0.0049 m/s；
- *          若用 ±100 m/s，一个 LSB 是 0.0488 m/s，底盘速度分不出来（等于没数据）。
+ * 量化说明（零速必须精确还原成 0.0）：
+ *   码值 = (v - COM_VEL_MIN) * 2^COM_VEL_BITS / (COM_VEL_MAX - COM_VEL_MIN)
+ *   分母用 2^BITS(4096)，不用 2^BITS-1(4095)：
+ *     用 4095 时零速算出 2047.5，四舍五入成 2048，解回来是 +0.00146 m/s 的常驻微小速度；
+ *     用 4096 时零速正好落在码值 2048 上，解回来精确为 0.0。
+ *   编码端四舍五入后 clamp 到 [0, 4095]，解码端同样除以 4096，两边必须一致。
+ *
+ *   当前量程 ±6 m/s / 12bit：1 LSB = 12/4096 ≈ 0.00293 m/s，误差不超过半个 LSB(±0.0015 m/s)，
+ *   也就是天然带了 ±1.5 mm/s 的死区，零速不会跑出一个极小速度。
  */
 
-#define COM_VEL_MIN    (-10.0f)     // 速度编码下限(m/s)
-#define COM_VEL_MAX    ( 10.0f)     // 速度编码上限(m/s)
+#define COM_VEL_MIN    (-6.0f)      // 速度编码下限(m/s)
+#define COM_VEL_MAX    ( 6.0f)      // 速度编码上限(m/s)
 #define COM_VEL_BITS   (12)         // 速度编码位宽
 
 #ifdef UP_BOARD
@@ -32,8 +39,9 @@ static int float_to_uint(const float x_float, const float x_min, const float x_m
 {
     const float span = x_max - x_min;
     const float offset = x_min;
-    const int int_max = (1 << bits) - 1;
-    int x_int = (int)(((x_float - offset) * ((float)int_max) / span) + 0.5f);   // +0.5 四舍五入，避免零速被编码成半格偏置
+    const int   int_max = (1 << bits) - 1;          // 码值上限
+    const float scale   = (float)(1 << bits);       // 分母用 2^bits，保证零速落在正中
+    int x_int = (int)(((x_float - offset) * scale / span) + 0.5f);   // +0.5 四舍五入
 
     if (x_int < 0)       x_int = 0;
     if (x_int > int_max) x_int = int_max;
@@ -46,7 +54,7 @@ static float uint_to_float(const int x_int, const float x_min, const float x_max
 {
     const float span = x_max - x_min;
     const float offset = x_min;
-    return ((float)x_int) * span / ((float)((1 << bits) - 1)) + offset;
+    return ((float)x_int) * span / ((float)(1 << bits)) + offset;   // 与编码端一致，除以 2^bits
 }
 #endif
 
