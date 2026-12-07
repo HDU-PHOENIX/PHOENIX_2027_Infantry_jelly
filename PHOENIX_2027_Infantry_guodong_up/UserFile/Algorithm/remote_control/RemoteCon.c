@@ -1,0 +1,140 @@
+//
+// Created by 朱泽超 on 2026/12/5.
+//
+
+#include "RemoteCon.h"
+#include "Shoot_fun.h"      // shoot_mode_fun 的原型 + gimbal_message_s
+
+/**
+ * @brief 遥控器归一化注册函数
+ * @param 遥控器实例
+ */
+rm_massage_s *rm_register_fun(Et08aInstance_s *et08a_instance)
+{
+    static rm_massage_s rm_massage;
+    //开关
+    rm_massage.sa = &et08a_instance->sa;
+    rm_massage.sb = &et08a_instance->sb;
+    rm_massage.sc = &et08a_instance->sc;
+    rm_massage.sd = &et08a_instance->sd;
+    //拨杆
+    rm_massage.lx = &et08a_instance->lx;
+    rm_massage.ly = &et08a_instance->ly;
+    rm_massage.rx = &et08a_instance->rx;
+    rm_massage.ry = &et08a_instance->ry;
+    //拨轮
+    rm_massage.ld = &et08a_instance->ld;
+    rm_massage.rd = &et08a_instance->rd;
+
+    return &rm_massage;
+}
+
+/**
+ * @brief 云台状态控制函数
+ * @return 云台状态枚举
+ */
+gimbal_mode_e gimbal_mode_fun(rm_massage_s *rm_massage)
+{
+    if (rm_massage == NULL)
+    {
+        return GIMBAL_DISABLE;
+    }
+
+    switch (*rm_massage->sb)
+    {
+    case 3:                                 //拨杆中
+        return GIMBAL_NORMAL;
+    case 2:                                 //拨杆下
+        return GIMBAL_FOLD;
+    case 1:                                 //拨杆上
+        if (*rm_massage->sc == 1)
+        {
+            return GIMBAL_DISABLE;
+        }
+        if (*rm_massage->sc == 3 || *rm_massage->sc == 2)
+        {
+            return GIMBAL_NORMAL;
+        }
+    default:                                //遥控器掉线/数据异常
+        return GIMBAL_DISABLE;
+    }
+}
+
+/**
+ * @brief 发射机构状态控制函数
+ * @param gimbal_message
+ * @param rm_massage
+ * @return
+ */
+shoot_mode_e shoot_mode_fun(gimbal_message_s *gimbal_message,
+                            rm_massage_s *rm_massage)
+{
+    if (rm_massage == NULL || gimbal_message == NULL ||
+        gimbal_message->gimbal_mode == GIMBAL_FOLD)
+    {
+        return SHOOT_DISABLE;
+    }
+
+    if (*rm_massage->sc == 3)
+    {
+        if (*rm_massage->sb == 1)
+        {
+            return SHOOT_AUTOAIM;
+        }
+    }
+
+    if (*rm_massage->sc == 2)
+    {
+        switch (*rm_massage->sd)
+        {
+        case 1:
+            return SHOOT_SINGLE;
+        case 2:
+            return SHOOT_CONTINUOUS;
+        default:
+            return SHOOT_DISABLE;
+        }
+    }
+
+    return SHOOT_DISABLE;
+}
+
+/**
+ * @brief 板间通讯底盘控制函数
+ */
+chassis_mode_e chassis_mode_fun(rm_massage_s *rm_massage)
+{
+    if (rm_massage == NULL)
+    {
+        return COM_CHASSIS_DISABLE;
+    }
+
+    switch (*rm_massage->sc)
+    {
+    case 1:
+        if (*rm_massage->sb == 1)
+        {
+            return COM_CHASSIS_DISABLE;
+        }
+        if (*rm_massage->sb == 2 || *rm_massage->sb == 3)
+        {
+            return COM_CHASSIS_NORMAL;
+        }
+        return COM_CHASSIS_DISABLE;   // sb 异常(0，遥控掉线)：显式失能，别落到 case 3 去
+    case 3:
+        return COM_CHASSIS_FOLLOW_GIMBAL;
+    case 2:
+        if (*rm_massage->sb == 1 || *rm_massage->sb == 2)
+        {
+            return COM_CHASSIS_FOLLOW_GIMBAL;
+        }
+        if (*rm_massage->sb == 3)
+        {
+            return COM_CHASSIS_GYROSCOPE;
+        }
+    default:
+        return COM_CHASSIS_DISABLE;
+    }
+
+    return COM_CHASSIS_DISABLE;
+}

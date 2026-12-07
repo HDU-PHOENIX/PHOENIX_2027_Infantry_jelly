@@ -12,6 +12,8 @@
 #include "dev_motor_dm.h"
 #include "dev_motor_rs.h"
 
+#include "RemoteCon.h"
+
 #include <stdbool.h>
 # define Et08a
 
@@ -32,14 +34,6 @@
 #define YAW_FOLD_LIMIT_UP 0.0f          //yaw灯条死区上限
 #define YAW_FOLD_LIMIT_DOWN 0.0f        //yaw灯条死区下限，up>down
 
-//云台状态枚举
-typedef enum
-{
-    GIMBAL_DISABLE = 0U,  //失能
-    GIMBAL_NORMAL = 1U,   //正常模式
-    GIMBAL_FOLD = 2U      //折叠模式
-}gimbal_mode_e;
-
 //云台电机控制信息
 typedef struct
 {
@@ -49,24 +43,6 @@ typedef struct
     float last_position;       //电机上时刻编码器值
     float target_position;     //电机目标编码器值
 }gimbal_motor_message_s;
-
-//遥控器接收信息
-typedef struct
-{
-    //开关
-    int8_t *sa;
-    int8_t *sb;
-    int8_t *sc;
-    int8_t *sd;
-    //摇杆
-    int16_t *lx;
-    int16_t *ly;
-    int16_t *rx;
-    int16_t *ry;
-    //拨轮
-    int16_t *ld;
-    int16_t *rd;
-}rm_massage_s;
 
 //云台控制信息汇总
 typedef struct
@@ -79,6 +55,14 @@ typedef struct
     gimbal_motor_message_s big_pitch;    //大pitch轴控制信息
     gimbal_motor_message_s small_pitch;  //小pitch轴控制信息
 }gimbal_message_s;
+
+/**
+ * @brief 云台电机控制函数
+ */
+void gimbal_motor_control_fun(DmMotorInstance_s *yaw_instance,
+                              DmMotorInstance_s *big_pitch_instance,
+                              RsMotorInstance_s *small_pitch_instance,
+                              gimbal_message_s *gimbal_message);
 
 /**
  * @云台函数（包含初始化缓慢抬升至正常态）

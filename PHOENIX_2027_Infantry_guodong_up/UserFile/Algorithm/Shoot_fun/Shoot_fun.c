@@ -8,56 +8,6 @@
 /**
  *
  * @param shoot_message
- * @param gimbal_message
- * @param rm_massage
- * @return
- */
-shoot_mode_e shoot_mode_fun(shoot_message_s *shoot_message,
-                            gimbal_message_s *gimbal_message,
-                            rm_massage_s *rm_massage)
-{
-    if (rm_massage == NULL)
-    {
-        shoot_message->shoot_mode = SHOOT_DISABLE;
-        return SHOOT_DISABLE;
-    }
-/*
-    if (gimbal_message->gimbal_mode == GIMBAL_FOLD)
-    {
-        shoot_message->shoot_mode = SHOOT_DISABLE;
-        return SHOOT_DISABLE;
-    }
-*/
-    if (*rm_massage->sc == 3)
-    {
-        if (*rm_massage->sb == 1)
-        {
-            shoot_message->shoot_mode = SHOOT_AUTOAIM;
-            return SHOOT_AUTOAIM;
-        }
-    }
-    if (*rm_massage->sc == 2)
-    {
-        switch (*rm_massage->sb)
-        {
-            case 1:
-                shoot_message->shoot_mode = SHOOT_SINGLE;
-                return SHOOT_SINGLE;
-            case 3:
-                shoot_message->shoot_mode = SHOOT_CONTINUOUS;
-                return SHOOT_CONTINUOUS;
-            default:
-                shoot_message->shoot_mode = SHOOT_DISABLE;
-                return SHOOT_DISABLE;
-        }
-    }
-    shoot_message->shoot_mode = SHOOT_DISABLE;
-    return SHOOT_DISABLE;
-}
-
-/**
- *
- * @param shoot_message
  * @param rm_massage
  * @return
  */
@@ -113,7 +63,7 @@ bool shoot_control_fun(shoot_message_s *shoot_message, rm_massage_s *rm_massage)
 }
 
 /**
- *
+ * @brief 发射注册函数
  * @param left_motor
  * @param right_motor
  * @param dial
