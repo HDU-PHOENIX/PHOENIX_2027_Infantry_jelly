@@ -9,7 +9,7 @@
 
 /*
  * 板间通讯帧格式（标准帧，8 字节）：
- *   byte0   : bit7..6 = RobotState(2bit)  bit5..3 = ChassisMode(2bit)
+ *   byte0   : bit7..6 = RobotState(2bit)  bit4..3 = ChassisMode(2bit)
  *   byte1   : vx[11:4]                      ┐
  *   byte2   : (vx[3:0] << 4) | vy[11:8]     ├ 只有「上板 -> 下板」带速度，
  *   byte3   : vy[7:0]                       ┘ 12bit 无符号，线性映射 COM_VEL_MIN ~ COM_VEL_MAX
@@ -75,7 +75,7 @@ static void Com_Decode(CanInstance_s *can_instance)
     const uint8_t *rx_buff = can_instance->rx_buff;
 
     Com_instance->down_com_instance->RobotState  = (RobotState_e)  (rx_buff[0] >> 6);
-    Com_instance->down_com_instance->ChassisMode = (ChassisMode_e)((rx_buff[0] >> 3) & 0x03);
+    Com_instance->down_com_instance->ChassisMode = (chassis_mode_e)((rx_buff[0] >> 3) & 0x03);
 }
 #endif
 //下板：收到的是上板的指令（状态 + 模式 + 速度）
@@ -94,7 +94,7 @@ static void Com_Decode(CanInstance_s *can_instance)
     const uint8_t *rx_buff = can_instance->rx_buff;
 
     Com_instance->up_com_instance->RobotState  = (RobotState_e)  (rx_buff[0] >> 6);
-    Com_instance->up_com_instance->ChassisMode = (ChassisMode_e)((rx_buff[0] >> 3) & 0x03);
+    Com_instance->up_com_instance->ChassisMode = (chassis_mode_e)((rx_buff[0] >> 3) & 0x03);
     Com_instance->up_com_instance->vx = uint_to_float((int)((rx_buff[1] << 4) | (rx_buff[2] >> 4)),
                                                       COM_VEL_MIN, COM_VEL_MAX, COM_VEL_BITS);
     Com_instance->up_com_instance->vy = uint_to_float((int)(((rx_buff[2] & 0x0F) << 8) | rx_buff[3]),

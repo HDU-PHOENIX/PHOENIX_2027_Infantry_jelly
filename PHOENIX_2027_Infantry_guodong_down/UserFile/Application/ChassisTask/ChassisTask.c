@@ -149,6 +149,17 @@ RefereeInstance_s *Referee;
 ChassisInstance_s* chassis_instance;
 ComInstance_s *down_instance;
 
+/*
+ * 上板掉线判定：上板每个控制周期都发一帧（RobotState + ChassisMode + vx/vy），
+ * 超过 COM_OFFLINE_TIMEOUT_MS 收不到新帧、或收到 RobotState != ROBOT_ALIVE，
+ * 一律按失能处理。否则上板重启/断线后底盘会一直按最后一帧的速度跑。
+ * 纯软件看门狗，不改任何线上协议。
+ */
+#define COM_OFFLINE_TIMEOUT_MS  (100U)
+
+static uint32_t com_last_rx_cnt  = 0;   // 上一次比对时的接收帧计数
+static uint32_t com_last_rx_tick = 0;   // 上一次收到上板帧的时间戳(HAL_GetTick)
+
 //底盘freertos函数
 void ChassisTask(void const * argument)
 {
@@ -165,11 +176,28 @@ void ChassisTask(void const * argument)
         }
         chassis_instance->gimbal_yaw_angle = yaw_motor->message.out_position;
 
-        switch (down_instance->up_com_instance->ChassisMode)
+        /* 板间通讯：解算本周期底盘模式，上板掉线一律失能（含 Com_Register 失败的兜底） */
+        chassis_mode_e chassis_mode = COM_CHASSIS_DISABLE;
+        if (down_instance != NULL && down_instance->up_com_instance != NULL)
+        {
+            if (down_instance->rx_cnt != com_last_rx_cnt)          // 本周期收到了新帧
+            {
+                com_last_rx_cnt  = down_instance->rx_cnt;
+                com_last_rx_tick = HAL_GetTick();
+            }
+            if ((HAL_GetTick() - com_last_rx_tick) <= COM_OFFLINE_TIMEOUT_MS &&
+                down_instance->up_com_instance->RobotState == ROBOT_ALIVE)
+            {
+                chassis_mode = down_instance->up_com_instance->ChassisMode;
+            }
+        }
+
+        switch (chassis_mode)
         {
         case COM_CHASSIS_DISABLE: //失能
             chassis_instance->Chassis_speed.Vx = 0.0f;
             chassis_instance->Chassis_speed.Vy = 0.0f;
+            chassis_instance->Chassis_speed.Vw = 0.0f;
             Motor_Dji_SetCurrent(chassis_instance->chassis_motor[0], 0);
             Motor_Dji_SetCurrent(chassis_instance->chassis_motor[1], 0);
             Motor_Dji_SetCurrent(chassis_instance->chassis_motor[2], 0);
@@ -182,12 +210,14 @@ void ChassisTask(void const * argument)
                 chassisSlope(0.004f, chassis_instance->Chassis_speed.Vx, down_instance->up_com_instance->vx);
             chassis_instance->Chassis_speed.Vy =
                 chassisSlope(0.004f, chassis_instance->Chassis_speed.Vy, down_instance->up_com_instance->vy);
+            chassis_instance->Chassis_speed.Vw = 0.0f;
             Chassis_Control(chassis_instance);
             break;
         case COM_CHASSIS_FOLLOW_GIMBAL: //跟随云台
             Chassis_Change_Mode(chassis_instance, CHASSIS_FOLLOW_GIMBAL);
             chassis_instance->Chassis_speed.Vx = down_instance->up_com_instance->vx;
             chassis_instance->Chassis_speed.Vy = down_instance->up_com_instance->vy;
+            chassis_instance->Chassis_speed.Vw = 0.0f;
             Chassis_Control(chassis_instance);
             break;
         case COM_CHASSIS_GYROSCOPE: //小陀螺
@@ -197,6 +227,14 @@ void ChassisTask(void const * argument)
             chassis_instance->Chassis_speed.Vw = chassis_instance->Gyroscope_Speed;
             Chassis_Control(chassis_instance);
             break;
+        }
+
+        /* 回传本板状态：上板 Com_Decode 解析的就是这一帧（byte0 的状态位），与本板是否失能无关 */
+        if (down_instance != NULL && down_instance->down_com_instance != NULL)
+        {
+            down_instance->down_com_instance->RobotState  = ROBOT_ALIVE;
+            down_instance->down_com_instance->ChassisMode = chassis_mode;
+            Com_Encode(down_instance);
         }
         osDelay(1);
     }
