@@ -225,21 +225,35 @@ void GimbalTask(void const * argument)
         if (up_instance != NULL && up_instance->up_com_instance != NULL)
         {
             up_instance->up_com_instance->RobotState = ROBOT_ALIVE;   // 本板存活，下板据此判断上板在线
-            switch (*rm_massage->sb)
+            switch (*rm_massage->sc)
             {
             case 1:
-                up_instance->up_com_instance->ChassisMode = COM_CHASSIS_NORMAL;
+                if (*rm_massage->sb == 2 || *rm_massage->sb == 3)
+                    up_instance->up_com_instance->ChassisMode = COM_CHASSIS_NORMAL;
+                else
+                    up_instance->up_com_instance->ChassisMode = COM_CHASSIS_DISABLE;
                 break;
             case 3:
-            case 2:
                 up_instance->up_com_instance->ChassisMode = COM_CHASSIS_FOLLOW_GIMBAL;
+                break;
+            case 2:
+                if (*rm_massage->sb == 3)
+                    up_instance->up_com_instance->ChassisMode = COM_CHASSIS_GYROSCOPE;
+                else
+                    up_instance->up_com_instance->ChassisMode = COM_CHASSIS_FOLLOW_GIMBAL;
                 break;
             default:
                 up_instance->up_com_instance->ChassisMode = COM_CHASSIS_DISABLE;
                 break;
             }
-            up_instance->up_com_instance->vx = CHASSIS_SENSITIVITY * (float)(*rm_massage->lx);
-            up_instance->up_com_instance->vy = CHASSIS_SENSITIVITY * (float)(*rm_massage->ly);
+            if (abs(*rm_massage->lx) < 30)
+                up_instance->up_com_instance->vx = 0.0f;
+            else if (abs(*rm_massage->lx) >= 30)
+                up_instance->up_com_instance->vx = CHASSIS_SENSITIVITY * (float)(*rm_massage->lx - 30);
+            if (abs(*rm_massage->ly) < 30)
+                up_instance->up_com_instance->vy = 0.0f;
+            else if (abs(*rm_massage->ly) >= 30)
+                up_instance->up_com_instance->vy = CHASSIS_SENSITIVITY * (float)(*rm_massage->ly - 30);
             Com_Encode(up_instance);
         }
 
