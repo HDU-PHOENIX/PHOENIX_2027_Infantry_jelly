@@ -93,7 +93,7 @@ void ShootTask(void const * argument)
     /* Infinite loop */
     for(;;)
     {
-        shoot_mode_fun(shoot_message, gimbal_message, rm_massage);
+        shoot_message->shoot_mode = shoot_mode_fun(gimbal_message, rm_massage);
         shoot_control_fun(shoot_message, rm_massage);
         if (shoot_message->shoot_mode != SHOOT_DISABLE)
         {

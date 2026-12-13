@@ -28,40 +28,6 @@ static void shortest_way_find(float *now_position, float *target_position)
     *target_position = *now_position + delta;
 }
 
-/**
- * @brief 云台状态函数
- * @return 云台状态枚举
- */
-
-static gimbal_mode_e gimbal_mode_fun(rm_massage_s *rm_massage)
-{
-    if (rm_massage == NULL)
-    {
-        return GIMBAL_DISABLE;
-    }
-
-    switch (*rm_massage->sb)
-    {
-    case 3:                                 //拨杆中
-        return GIMBAL_NORMAL;
-    case 2:                                 //拨杆下
-        return GIMBAL_FOLD;
-    case 1:                                 //拨杆上
-        if (*rm_massage->sc != 2)
-        {
-            return GIMBAL_DISABLE;
-        }
-        else
-        {
-            return GIMBAL_NORMAL;
-        }
-    default:                                //遥控器掉线/数据异常
-        return GIMBAL_DISABLE;
-    }
-}
-
-
-
 
 /**
  * @brief 折叠函数
@@ -197,6 +163,72 @@ static bool gimbal_control_fun(gimbal_message_s *gimbal_message, rm_massage_s *r
 }
 
 /**
+ * @brief 云台电机控制函数
+ */
+void gimbal_motor_control_fun(DmMotorInstance_s *yaw_instance,
+                              DmMotorInstance_s *big_pitch_instance,
+                              RsMotorInstance_s *small_pitch_instance,
+                              gimbal_message_s *gimbal_message)
+{
+    //yaw轴
+        if (gimbal_message->yaw.gimbal_motor_state == 0)
+        {
+            Motor_Dm_Cmd(yaw_instance, DM_CMD_MOTOR_DISABLE);
+        }
+        if (gimbal_message->yaw.gimbal_motor_state == 1)
+        {
+            if (yaw_instance->motor_state == DM_DISABLE)
+            {
+                Motor_Dm_Cmd(yaw_instance, DM_CMD_MOTOR_ENABLE);
+            }
+            else
+            {
+                Motor_Dm_Control(yaw_instance, gimbal_message->yaw.target_position);
+                Motor_Dm_Mit_Control(yaw_instance, 0.0f, 0.0f, yaw_instance->output);
+            }
+
+        }
+        Motor_Dm_Transmit(yaw_instance);
+        //大pitch轴
+        if (gimbal_message->big_pitch.gimbal_motor_state == 0)
+        {
+            Motor_Dm_Cmd(big_pitch_instance, DM_CMD_MOTOR_DISABLE);
+        }
+        if (gimbal_message->big_pitch.gimbal_motor_state == 1)
+        {
+            if (big_pitch_instance->motor_state == DM_DISABLE)
+            {
+                Motor_Dm_Cmd(big_pitch_instance, DM_CMD_MOTOR_ENABLE);
+            }
+            else
+            {
+                Motor_Dm_Control(big_pitch_instance, gimbal_message->big_pitch.target_position);
+                Motor_Dm_Mit_Control(big_pitch_instance, 0.0f, 0.0f, big_pitch_instance->output);
+            }
+
+        }
+        Motor_Dm_Transmit(big_pitch_instance);
+        //小pitch轴
+        if (gimbal_message->small_pitch.gimbal_motor_state == 0)
+        {
+            Motor_RS_Disable(small_pitch_instance);
+        }
+        if (gimbal_message->small_pitch.gimbal_motor_state == 1)
+        {
+            if (small_pitch_instance->motor_state == RS_DISABLE)
+            {
+                Motor_RS_Enable(small_pitch_instance);
+            }
+            else
+            {
+                Motor_RS_Control(small_pitch_instance, gimbal_message->small_pitch.target_position);
+                Motor_RS_Mit_Control(small_pitch_instance, 0.0f, 0.0f, 0.0f, 0.0f, small_pitch_instance->output);
+            }
+        }
+        Motor_RS_Transmit(small_pitch_instance);
+}
+
+/**
  * @云台函数（包含初始化缓慢抬升至正常态）
  * @param 云台数据
  * @param 遥控器数据
@@ -284,7 +316,6 @@ bool gimbal_fun(gimbal_message_s *gimbal_message, rm_massage_s *rm_massage, quat
             {
                 gimbal_message->gimbal_init_state = true;
             }
-
         }
     }
     //上时刻位置记录
@@ -293,30 +324,6 @@ bool gimbal_fun(gimbal_message_s *gimbal_message, rm_massage_s *rm_massage, quat
     gimbal_message->small_pitch.last_position = *gimbal_message->small_pitch.now_position;
 
     return true;
-}
-
-/**
- * @brief 遥控器归一化注册函数
- *
- */
-rm_massage_s *rm_register_fun(Et08aInstance_s *et08a_instance)
-{
-    static rm_massage_s rm_massage;
-
-    rm_massage.sa = &et08a_instance->sa;
-    rm_massage.sb = &et08a_instance->sb;
-    rm_massage.sc = &et08a_instance->sc;
-    rm_massage.sd = &et08a_instance->sd;
-
-    rm_massage.lx = &et08a_instance->lx;
-    rm_massage.ly = &et08a_instance->ly;
-    rm_massage.rx = &et08a_instance->rx;
-    rm_massage.ry = &et08a_instance->ry;
-
-    rm_massage.ld = &et08a_instance->ld;
-    rm_massage.rd = &et08a_instance->rd;
-
-    return &rm_massage;
 }
 
 /**

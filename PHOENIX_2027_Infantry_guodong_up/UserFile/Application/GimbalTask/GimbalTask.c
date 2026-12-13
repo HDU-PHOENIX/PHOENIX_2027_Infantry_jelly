@@ -15,6 +15,8 @@
 #include "cmsis_os.h"
 #include "usb_device.h"
 
+#include <stdlib.h>     // abs()
+
 //***** 云台电机config区 *****//
 //yaw轴config
 static DmMotorInitConfig_s yaw_config = {
@@ -117,7 +119,7 @@ CanInitConfig_s up_com_config = {
 //*****变量instance声明区*****//
 static DmMotorInstance_s *yaw_instance;
 static DmMotorInstance_s *big_pitch_instance;
-RsMotorInstance_s *small_pitch_instance;
+static RsMotorInstance_s *small_pitch_instance;
 #ifdef Dr16
 Dr16Instance_s *dr16_instance;
 #endif
@@ -165,95 +167,25 @@ void GimbalTask(void const * argument)
 
         gimbal_fun(gimbal_message, rm_massage, Quater); //得到目标值
         //***** 电机控制 *****//
-        //yaw轴
-        if (gimbal_message->yaw.gimbal_motor_state == 0)
-        {
-            Motor_Dm_Cmd(yaw_instance, DM_CMD_MOTOR_DISABLE);
-        }
-        if (gimbal_message->yaw.gimbal_motor_state == 1)
-        {
-            if (yaw_instance->motor_state == DM_DISABLE)
-            {
-                Motor_Dm_Cmd(yaw_instance, DM_CMD_MOTOR_ENABLE);
-            }
-            else
-            {
-                Motor_Dm_Control(yaw_instance, gimbal_message->yaw.target_position);
-                Motor_Dm_Mit_Control(yaw_instance, 0.0f, 0.0f, yaw_instance->output);
-            }
-
-        }
-        Motor_Dm_Transmit(yaw_instance);
-        //大pitch轴
-        if (gimbal_message->big_pitch.gimbal_motor_state == 0)
-        {
-            Motor_Dm_Cmd(big_pitch_instance, DM_CMD_MOTOR_DISABLE);
-        }
-        if (gimbal_message->big_pitch.gimbal_motor_state == 1)
-        {
-            if (big_pitch_instance->motor_state == DM_DISABLE)
-            {
-                Motor_Dm_Cmd(big_pitch_instance, DM_CMD_MOTOR_ENABLE);
-            }
-            else
-            {
-                Motor_Dm_Control(big_pitch_instance, gimbal_message->big_pitch.target_position);
-                Motor_Dm_Mit_Control(big_pitch_instance, 0.0f, 0.0f, big_pitch_instance->output);
-            }
-
-        }
-        Motor_Dm_Transmit(big_pitch_instance);
-        //小pitch轴
-        if (gimbal_message->small_pitch.gimbal_motor_state == 0)
-        {
-            Motor_RS_Disable(small_pitch_instance);
-        }
-        if (gimbal_message->small_pitch.gimbal_motor_state == 1)
-        {
-            if (small_pitch_instance->motor_state == RS_DISABLE)
-            {
-                Motor_RS_Enable(small_pitch_instance);
-            }
-            else
-            {
-                Motor_RS_Control(small_pitch_instance, gimbal_message->small_pitch.target_position);
-                Motor_RS_Mit_Control(small_pitch_instance, 0.0f, 0.0f, 0.0f, 0.0f, small_pitch_instance->output);
-            }
-        }
-        Motor_RS_Transmit(small_pitch_instance);
+        gimbal_motor_control_fun(yaw_instance, big_pitch_instance, small_pitch_instance, gimbal_message);
         //***** 底盘控制（发给下板） *****//
-        if (up_instance != NULL && up_instance->up_com_instance != NULL)
+        if (up_instance != NULL && up_instance->up_com_instance != NULL && rm_massage != NULL)
         {
             up_instance->up_com_instance->RobotState = ROBOT_ALIVE;   // 本板存活，下板据此判断上板在线
-            switch (*rm_massage->sc)
-            {
-            case 1:
-                if (*rm_massage->sb == 2 || *rm_massage->sb == 3)
-                    up_instance->up_com_instance->ChassisMode = COM_CHASSIS_NORMAL;
-                else
-                    up_instance->up_com_instance->ChassisMode = COM_CHASSIS_DISABLE;
-                break;
-            case 3:
-                up_instance->up_com_instance->ChassisMode = COM_CHASSIS_FOLLOW_GIMBAL;
-                break;
-            case 2:
-                if (*rm_massage->sb == 3)
-                    up_instance->up_com_instance->ChassisMode = COM_CHASSIS_GYROSCOPE;
-                else
-                    up_instance->up_com_instance->ChassisMode = COM_CHASSIS_FOLLOW_GIMBAL;
-                break;
-            default:
-                up_instance->up_com_instance->ChassisMode = COM_CHASSIS_DISABLE;
-                break;
-            }
+            // 底盘模式解算统一走 RemoteCon.c 的 chassis_mode_fun，避免这里再抄一份 switch 导致两边不一致
+            up_instance->up_com_instance->ChassisMode = chassis_mode_fun(rm_massage);
             if (abs(*rm_massage->lx) < 30)
                 up_instance->up_com_instance->vx = 0.0f;
-            else if (abs(*rm_massage->lx) >= 30)
+            else if (*rm_massage->lx > 0)
                 up_instance->up_com_instance->vx = CHASSIS_SENSITIVITY * (float)(*rm_massage->lx - 30);
+            else
+                up_instance->up_com_instance->vx = CHASSIS_SENSITIVITY * (float)(*rm_massage->lx + 30);
             if (abs(*rm_massage->ly) < 30)
                 up_instance->up_com_instance->vy = 0.0f;
-            else if (abs(*rm_massage->ly) >= 30)
+            else if (*rm_massage->ly > 0)
                 up_instance->up_com_instance->vy = CHASSIS_SENSITIVITY * (float)(*rm_massage->ly - 30);
+            else
+                up_instance->up_com_instance->vy = CHASSIS_SENSITIVITY * (float)(*rm_massage->ly + 30);
             Com_Encode(up_instance);
         }
 
