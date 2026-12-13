@@ -9,7 +9,7 @@
 
 /*
  * 板间通讯帧格式（标准帧，8 字节）：
- *   byte0   : bit7..6 = RobotState(2bit)  bit5..3 = ChassisMode(2bit)
+ *   byte0   : bit7..6 = RobotState(2bit)  bit4..3 = ChassisMode(2bit)
  *   byte1   : vx[11:4]                      ┐
  *   byte2   : (vx[3:0] << 4) | vy[11:8]     ├ 只有「上板 -> 下板」带速度，
  *   byte3   : vy[7:0]                       ┘ 12bit 无符号，线性映射 COM_VEL_MIN ~ COM_VEL_MAX

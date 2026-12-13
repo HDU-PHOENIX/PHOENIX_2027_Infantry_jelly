@@ -1,5 +1,6 @@
 //
 // Created by 朱泽超 on 2026/12/5.
+// 控制层
 //
 
 #include "RemoteCon.h"
@@ -27,6 +28,20 @@ rm_massage_s *rm_register_fun(Et08aInstance_s *et08a_instance)
     rm_massage.rd = &et08a_instance->rd;
 
     return &rm_massage;
+}
+
+/**
+ * @brief 云台目标
+ */
+rm_massage_s *rm_gimbal_target_fun(rm_massage_s *rm_massage)
+{
+    rm_massage->rm_gimbal_target.rm_yaw_target += (abs(*rm_massage->rx) - 100) < 0 ? 0.0f :
+                                                 (*rm_massage->rx > 0 ? (float)(*rm_massage->rx - 100) : (float)(*rm_massage->rx + 100))
+                                                 * ET08A_GIMBAL_SENSITIVITY;
+    rm_massage->rm_gimbal_target.rm_pitch_target += (abs(*rm_massage->ry) - 100) < 0 ? 0.0f :
+                                                   (*rm_massage->ry > 0 ? (float)(*rm_massage->ry - 100) : (float)(*rm_massage->ry + 100))
+                                                   * ET08A_GIMBAL_SENSITIVITY;
+    return rm_massage;
 }
 
 /**
@@ -75,6 +90,7 @@ shoot_mode_e shoot_mode_fun(gimbal_message_s *gimbal_message,
         return SHOOT_DISABLE;
     }
 
+
     if (*rm_massage->sc == 3)
     {
         if (*rm_massage->sb == 1)
@@ -97,6 +113,20 @@ shoot_mode_e shoot_mode_fun(gimbal_message_s *gimbal_message,
     }
 
     return SHOOT_DISABLE;
+}
+
+/**
+ * @brief 底盘目标
+ */
+rm_massage_s *rm_chassis_target_fun(rm_massage_s *rm_massage)
+{
+    rm_massage->rm_chassis_target.rm_vx_target = (abs(*rm_massage->lx) - 100) < 0 ? 0.0f :
+                                                 (*rm_massage->lx > 0 ? (float)(*rm_massage->lx - 100) : (float)(*rm_massage->lx + 100))
+                                                 * ET08A_CHASSIS_SENSITIVITY;
+    rm_massage->rm_chassis_target.rm_vy_target = (abs(*rm_massage->ly) - 100) < 0 ? 0.0f :
+                                                 (*rm_massage->ly > 0 ? (float)(*rm_massage->ly - 100) : (float)(*rm_massage->ly + 100))
+                                                 * ET08A_CHASSIS_SENSITIVITY;
+    return rm_massage;
 }
 
 /**

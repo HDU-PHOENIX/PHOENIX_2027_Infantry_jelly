@@ -1,20 +1,35 @@
 //
 // Created by 朱泽超 on 2026/12/5.
 //
+/*
+ * 本文件是「遥控器 -> 各模块模式」的映射层，只存放最基础的类型和模式解算接口。
+ * 二级
+ */
 
 #ifndef PHOENIX_2027_INFANTRY_GUODONG_UP_REMOTECON_H
 #define PHOENIX_2027_INFANTRY_GUODONG_UP_REMOTECON_H
 
 #include "dev_dr16.h"
 #include "dev_et08a.h"
-#include "BoardCom.h"       // chassis_mode_e（板间通讯协议里定义，上下板共用，这里不要再重复定义）
+#include "BoardCom.h"
 
-/*
- * 本文件是「遥控器 -> 各模块模式」的映射层，只存放最基础的类型和模式解算接口。
- * 注意：这里不要再 include Gimbal_fun.h / Shoot_fun.h —— 那两个头文件都要用本文件的
- *       rm_massage_s 和各模式枚举，反过来包含会形成循环，谁先被包含谁就报 unknown type name。
- *       依赖方向固定为：Gimbal_fun.h / Shoot_fun.h  ->  RemoteCon.h  ->  BoardCom.h
- */
+//遥控器灵敏度
+#define ET08A_GIMBAL_SENSITIVITY (0.02f/560.0f)
+#define ET08A_CHASSIS_SENSITIVITY (6.0f/560.0f)
+
+//
+typedef struct
+{
+    float rm_yaw_target;
+    float rm_pitch_target;
+}rm_gimbal_target_s;
+
+//
+typedef struct
+{
+    float rm_vx_target;
+    float rm_vy_target;
+}rm_chassis_target_s;
 
 //遥控器接收信息
 typedef struct
@@ -32,6 +47,9 @@ typedef struct
     //拨轮
     int16_t *ld;
     int16_t *rd;
+
+    rm_gimbal_target_s rm_gimbal_target;
+    rm_chassis_target_s rm_chassis_target;
 }rm_massage_s;
 
 //云台状态枚举
@@ -51,7 +69,10 @@ typedef enum
     SHOOT_AUTOAIM = 3U   //自瞄
 }shoot_mode_e;
 
-/* chassis_mode_e（COM_CHASSIS_*）由 BoardCom.h 统一定义，这里直接使用 */
+/**
+ *
+ */
+rm_massage_s *rm_gimbal_target_fun(rm_massage_s *rm_massage);
 
 /**
  * @brief 云台状态控制函数
@@ -60,13 +81,13 @@ typedef enum
 gimbal_mode_e gimbal_mode_fun(rm_massage_s *rm_massage);
 
 /**
+ *
+ */
+rm_massage_s *rm_chassis_target_fun(rm_massage_s *rm_massage);
+
+/**
  * @brief 板间通讯底盘控制函数
  */
 chassis_mode_e chassis_mode_fun(rm_massage_s *rm_massage);
-
-/*
- * shoot_mode_fun() 的参数里有 gimbal_message_s，类型定义在 Gimbal_fun.h，
- * 而本文件不能再包含 Gimbal_fun.h，所以它的声明放在 Shoot_fun.h 里。
- */
 
 #endif //PHOENIX_2027_INFANTRY_GUODONG_UP_REMOTECON_H

@@ -23,31 +23,32 @@ static DmMotorInitConfig_s yaw_config = {
     .topic_name = "yaw",
     .type = J8006,
     .parameters = {
-        .pos_max = 3.1415926f,
+        .pos_max = 12.5f,
         .vel_max = 30.0f,       // 达妙 V_MAX，必须非 0：MIT 帧编码以它为分母
-        .tor_max = 7.0f,
+        .tor_max = 20.0f,
         .kp_max = 500.0f,       // 达妙 KP_MAX，必须非 0
         .kd_max = 5.0f,         // 达妙 KD_MAX，必须非 0
     },
     .can_config = {
-        .can_number = 1,
-        .rx_id = 0x01,
-        .tx_id = 0x19
+        .can_number = 2,
+        .rx_id = 0x13,
+        .tx_id = 0x03
     },
     .control_mode = DM_POSITION,
     .velocity_pid_config = {
-        .kp = 0.0f,
-        .ki = 0.0f,
+        .kp = 2.0f,
+        .ki = 0.07f,
         .kd = 0.0f,
-        .i_max = 0.0f,
-        .out_max = 0.0f
+        .i_max = 5.0f,
+        .out_max = 20.0f,
+        .angle_max = M_PI
     },
     .angle_pid_config = {
-        .kp = 0.0f,
+        .kp = 7.0f,
         .ki = 0.0f,
         .kd = 0.0f,
         .i_max = 0.0f,
-        .out_max = 0.0f
+        .out_max = 30.0f
     }
 };
 //大pitch轴config
@@ -138,7 +139,7 @@ void GimbalTask(void const * argument)
     /* USER CODE BEGIN GimbalTask */
     /* 实例注册区 */
 #ifdef Dr16
-    dr16_instance = Dr16_Register(&huart6);
+    dr16_instance = Dr16_Register(&huart3);
 #endif
 #ifdef Et08a
     et08a_instance = Et08a_Register(&huart3);
@@ -163,8 +164,13 @@ void GimbalTask(void const * argument)
     {
         while (!Quater.ins_ready)
         {
-        };
+            osDelay(1);
+        }
 
+        //
+        rm_massage = rm_gimbal_target_fun(rm_massage);
+        rm_massage = rm_chassis_target_fun(rm_massage);
+        //
         gimbal_fun(gimbal_message, rm_massage, Quater); //得到目标值
         //***** 电机控制 *****//
         gimbal_motor_control_fun(yaw_instance, big_pitch_instance, small_pitch_instance, gimbal_message);
@@ -172,24 +178,14 @@ void GimbalTask(void const * argument)
         if (up_instance != NULL && up_instance->up_com_instance != NULL && rm_massage != NULL)
         {
             up_instance->up_com_instance->RobotState = ROBOT_ALIVE;   // 本板存活，下板据此判断上板在线
-            // 底盘模式解算统一走 RemoteCon.c 的 chassis_mode_fun，避免这里再抄一份 switch 导致两边不一致
             up_instance->up_com_instance->ChassisMode = chassis_mode_fun(rm_massage);
-            if (abs(*rm_massage->lx) < 30)
-                up_instance->up_com_instance->vx = 0.0f;
-            else if (*rm_massage->lx > 0)
-                up_instance->up_com_instance->vx = CHASSIS_SENSITIVITY * (float)(*rm_massage->lx - 30);
-            else
-                up_instance->up_com_instance->vx = CHASSIS_SENSITIVITY * (float)(*rm_massage->lx + 30);
-            if (abs(*rm_massage->ly) < 30)
-                up_instance->up_com_instance->vy = 0.0f;
-            else if (*rm_massage->ly > 0)
-                up_instance->up_com_instance->vy = CHASSIS_SENSITIVITY * (float)(*rm_massage->ly - 30);
-            else
-                up_instance->up_com_instance->vy = CHASSIS_SENSITIVITY * (float)(*rm_massage->ly + 30);
+
+            up_instance->up_com_instance->vx = rm_massage->rm_chassis_target.rm_vx_target;
+            up_instance->up_com_instance->vy = rm_massage->rm_chassis_target.rm_vy_target;
             Com_Encode(up_instance);
         }
 
-        osDelay(1);
+        osDelay(2);
     }
     /* USER CODE END GimbalTask */
 }

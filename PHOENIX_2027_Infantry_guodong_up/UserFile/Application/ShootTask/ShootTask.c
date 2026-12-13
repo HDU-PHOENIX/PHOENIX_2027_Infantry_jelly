@@ -123,7 +123,6 @@ void ShootTask(void const * argument)
                 Motor_Dji_SetCurrent(left_wheel_instance, 0.0f);
                 Motor_Dji_SetCurrent(right_wheel_instance, 0.0f);
             }
-
         }
         if (dial_instance->output < -500.0f)
         {
