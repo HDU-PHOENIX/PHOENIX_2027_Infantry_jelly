@@ -6,7 +6,7 @@
 #include "robot_config.h"
 
 /**
- *
+ * @brief fashe
  * @param shoot_message
  * @param rm_massage
  * @return
@@ -15,6 +15,7 @@ bool shoot_control_fun(shoot_message_s *shoot_message, rm_massage_s *rm_massage)
 {
     static uint16_t count = 0; //频率计数
     static uint8_t check = 1;  //单发检查
+
     switch (shoot_message->shoot_mode)
     {
         case SHOOT_DISABLE:
@@ -64,9 +65,9 @@ bool shoot_control_fun(shoot_message_s *shoot_message, rm_massage_s *rm_massage)
 
 /**
  * @brief 发射注册函数
- * @param left_motor
- * @param right_motor
- * @param dial
+ * @param left_motor（左摩擦轮实例）
+ * @param right_motor（右摩擦轮实例）
+ * @param dial（拨弹盘实例）
  * @return
  */
 shoot_message_s *shoot_register_fun(DjiMotorInstance_s *left_motor,

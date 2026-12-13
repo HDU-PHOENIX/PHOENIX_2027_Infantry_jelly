@@ -20,16 +20,14 @@
 #ifndef M_PI
 #define M_PI 3.1415926f
 #endif
-//遥控器灵敏度
-#define GIMBAL_SENSITIVITY (0.01f/660.0f)
 //小pitch限位
 #define SMALL_PITCH_LIMIT_UP 3.1f           //小pitch上限
 #define SMALL_PITCH_LIMIT_DOWN 2.00f         //小pitch下限
 #define SMALL_PITCH_NORMAL_POSITION 2.73f    //小pitch水平位置
 #define SMALL_PITCH_FOLD_POSITION 1.81f      //小pitch折叠位置
 //大pitch位置
-#define BIG_PITCH_NORMAL_POSITION 2.60f  //大pitch水平位置
-#define BIG_PITCH_FOLD_POSITION -2.85f    //大pitch折叠位置
+#define BIG_PITCH_NORMAL_POSITION -2.63f  //大pitch水平位置
+#define BIG_PITCH_FOLD_POSITION -1.90f    //大pitch折叠位置
 //yaw轴折叠时限位
 #define YAW_FOLD_LIMIT_UP 0.0f          //yaw灯条死区上限
 #define YAW_FOLD_LIMIT_DOWN 0.0f        //yaw灯条死区下限，up>down
@@ -44,12 +42,19 @@ typedef struct
     float target_position;     //电机目标编码器值
 }gimbal_motor_message_s;
 
+//遥控器所得目标函数
+typedef struct
+{
+    float rm_yaw_target;
+    float rm_pitch_target;
+}gimbal_rm_target_s;
+
 //云台控制信息汇总
 typedef struct
 {
     bool gimbal_init_state;              //云台初始化状态标志，0为未初始化，1为已初始化
-    bool gimbal_fold_state;              //云台折叠状态标志，0为折叠状态中，1为已从折叠状态恢复可正常控制
-    gimbal_mode_e gimbal_mode;           //云台状态
+    bool gimbal_fold_state;              //云台折叠状态标志，1为折叠状态中，0为已从折叠状态恢复可正常控制
+    gimbal_mode_e gimbal_mode;           //云台模式
 
     gimbal_motor_message_s yaw;          //yaw轴控制信息
     gimbal_motor_message_s big_pitch;    //大pitch轴控制信息

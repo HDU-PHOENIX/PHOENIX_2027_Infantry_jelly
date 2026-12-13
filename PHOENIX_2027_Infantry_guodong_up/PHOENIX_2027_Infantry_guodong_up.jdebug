@@ -5,7 +5,7 @@
 **********************************************************************
 
 File          : 
-Created       : 19. Nov 2026 21:04
+Created       : 09. Dec 2026 22:10
 Ozone Version : V3.40j
 */
 
@@ -32,7 +32,6 @@ void OnProjectLoad (void) {
   //
   // User settings
   //
-  Edit.SysVar (VAR_HSS_SPEED, BP_STATE_OFF);
   File.Open ("$(ProjectDir)/build/Debug/PHOENIX_2027_Infantry_guodong_up.elf");
 }
 
