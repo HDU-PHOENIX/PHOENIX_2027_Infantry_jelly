@@ -22,22 +22,25 @@ RefereeInitConfig_s referee_config = {
     .uart_handle = &huart6,
     .mode = UART_IT_MODE,
 };
-//yaw电机config
-static DmMotorInitConfig_s Config={
+// 下板只监听 yaw 反馈，电机控制由上板负责。
+static DmMotorInitConfig_s Config = {
     .type = J8006,
-	.control_mode = DM_POSITION,
-		  .topic_name = "yaw_motor",
-		  .can_config = {
-		.can_number = 2,
-		.tx_id = 0x01,
-		.rx_id = 0x11,
-	},
-	.parameters = {
-		.pos_max=0.0f,
-		.tor_max=0.0f,
-		.vel_max=0.0f
-	},
+    .control_mode = DM_POSITION,
+    .topic_name = "yaw",
+    .can_config = {
+        .can_number = 2,
+        .tx_id = 0x03,
+        .rx_id = 0x13,
+    },
+    .parameters = {
+        .pos_max = 12.5f,
+        .vel_max = 30.0f,
+        .tor_max = 20.0f,
+        .kp_max = 500.0f,
+        .kd_max = 5.0f,
+    },
 };
+
 //底盘config
 ChassisInitConfig_s chassis_config = {
     .type = Omni_Wheel,
@@ -122,19 +125,19 @@ ChassisInitConfig_s chassis_config = {
         },
     },
     .gimbal_follow_pid_config = {
-        .kp = 0.0f,
+        .kp = 4.0f,
         .ki = 0.0f,
         .kd = 0.0f,
-        .angle_max = 0.0f,
+        .angle_max = 6.283186f,
         .i_max = 0.0f,
-        .out_max = 0.0f,
+        .out_max = 6.283186f,
     },
     .omni_steering_message ={
         .wheel_radius = 0.0765f,
         .chassis_radius = 0.27830149f,
     },
-    .gimbal_yaw_zero = 0.0f,
-    .Gyroscope_Speed = 0.0f,
+    .gimbal_yaw_zero = 0.032998f,
+    .Gyroscope_Speed = 6.28f,
 };
 //板间通讯config
 CanInitConfig_s down_com_config = {
@@ -144,7 +147,7 @@ CanInitConfig_s down_com_config = {
     .tx_id = 0x98
 };
 //***** 实例注册区 *****//
-DmMotorInstance_s *yaw_motor;
+static DmMotorInstance_s *yaw_motor;
 RefereeInstance_s *Referee;
 ChassisInstance_s* chassis_instance;
 ComInstance_s *down_instance;
@@ -165,16 +168,20 @@ void ChassisTask(void const * argument)
 {
     //***** 注册函数区 *****//
     chassis_instance = Chassis_Register(&chassis_config);
-    yaw_motor = Motor_DM_Register (&Config);
     Referee = Referee_Register(&referee_config);
     down_instance = Com_Register(&down_com_config);
+    yaw_motor = Motor_DM_Register(&Config);
     for (;;)
     {
         if(Referee != NULL && Referee->uart_instance != NULL)
         {
             chassis_instance->Chassis_power_limit = Referee->origin_data.ext_robot_status.chassis_power_limit;
         }
-        chassis_instance->gimbal_yaw_angle = yaw_motor->message.out_position;
+
+        if (yaw_motor != NULL && yaw_motor->can_instance != NULL &&yaw_motor->can_instance->rx_len == 8U)
+        {
+            chassis_instance->gimbal_yaw_angle = yaw_motor->message.out_position;
+        }
 
         /* 板间通讯：解算本周期底盘模式，上板掉线一律失能（含 Com_Register 失败的兜底） */
         chassis_mode_e chassis_mode = COM_CHASSIS_DISABLE;
@@ -236,6 +243,6 @@ void ChassisTask(void const * argument)
             down_instance->down_com_instance->ChassisMode = chassis_mode;
             Com_Encode(down_instance);
         }
-        osDelay(1);
+        osDelay(2);
     }
 }
