@@ -25,9 +25,14 @@
 #define SMALL_PITCH_LIMIT_DOWN 2.00f         //小pitch下限
 #define SMALL_PITCH_NORMAL_POSITION 2.73f    //小pitch水平位置
 #define SMALL_PITCH_FOLD_POSITION 1.81f      //小pitch折叠位置
+#define SMALL_PITCH_GRAVITY_OFFSET 0.5f       //小pitch重力补偿（云台水平位置重力）（N）
 //大pitch位置
-#define BIG_PITCH_NORMAL_POSITION -2.63f  //大pitch水平位置
-#define BIG_PITCH_FOLD_POSITION -1.90f    //大pitch折叠位置
+#define BIG_PITCH_NORMAL_POSITION (-2.4f)  //大pitch水平位置
+#define BIG_PITCH_FOLD_POSITION (-1.75f)    //大pitch折叠位置
+//初始化抬升斜坡
+#define GIMBAL_RAMP_STEP      0.05f     //每周期最大抬升角(rad)，越小抬升越慢
+#define GIMBAL_RAMP_TOL_ROLL  0.01f     //roll 收敛判据(rad)，初始化完成的另一个条件
+#define GIMBAL_RAMP_TOL_BIG   0.01f     //大pitch 到位判据(rad)
 //yaw轴折叠时限位
 #define YAW_FOLD_LIMIT_UP 0.0f          //yaw灯条死区上限
 #define YAW_FOLD_LIMIT_DOWN 0.0f        //yaw灯条死区下限，up>down
@@ -67,7 +72,8 @@ typedef struct
 void gimbal_motor_control_fun(DmMotorInstance_s *yaw_instance,
                               DmMotorInstance_s *big_pitch_instance,
                               RsMotorInstance_s *small_pitch_instance,
-                              gimbal_message_s *gimbal_message);
+                              gimbal_message_s *gimbal_message,
+                              quaternions_struct_t Quater);
 
 /**
  * @云台函数（包含初始化缓慢抬升至正常态）

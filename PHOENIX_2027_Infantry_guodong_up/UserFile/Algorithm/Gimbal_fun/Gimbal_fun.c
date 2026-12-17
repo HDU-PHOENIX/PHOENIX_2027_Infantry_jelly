@@ -1,4 +1,6 @@
-
+//
+// 中间层
+//
 
 #include "Gimbal_fun.h"
 #include "robot_config.h"
@@ -45,21 +47,21 @@ static float gimbal_wrap_pi_fun(float angle)
  */
 static bool gimbal_pitch_fold_fun(gimbal_message_s *gimbal_message, quaternions_struct_t Quater)
 {
-    static float delta = 0.0f; //大pitch现在角度与垂直角度差值
+    static float big_pitch_delta = 0.0f; //大pitch现在角度与垂直角度差值
 
     gimbal_message->big_pitch.target_position = BIG_PITCH_FOLD_POSITION;
     shortest_way_find(gimbal_message->big_pitch.now_position, &gimbal_message->big_pitch.target_position);
 
     if (*gimbal_message->big_pitch.now_position >= 0.0f)
-        delta = *gimbal_message->big_pitch.now_position - BIG_PITCH_NORMAL_POSITION;
+        big_pitch_delta = *gimbal_message->big_pitch.now_position - BIG_PITCH_NORMAL_POSITION;
     if (*gimbal_message->big_pitch.now_position < 0.0f)
-        delta = *gimbal_message->big_pitch.now_position - BIG_PITCH_NORMAL_POSITION + 2*M_PI;
-    gimbal_message->small_pitch.target_position = SMALL_PITCH_NORMAL_POSITION - delta;
+        big_pitch_delta = *gimbal_message->big_pitch.now_position - BIG_PITCH_NORMAL_POSITION + 2*M_PI;
+    gimbal_message->small_pitch.target_position = SMALL_PITCH_NORMAL_POSITION - big_pitch_delta;
     shortest_way_find(gimbal_message->small_pitch.now_position, &gimbal_message->small_pitch.target_position);
 
-    if (fabsf(*gimbal_message->big_pitch.now_position - BIG_PITCH_FOLD_POSITION) <= 0.001f)
+    if (fabsf(*gimbal_message->big_pitch.now_position - BIG_PITCH_FOLD_POSITION) <= 0.005f)
     {
-        delta = 0.0f;
+        big_pitch_delta = 0.0f;
         return true;
     }
     return false;
@@ -91,6 +93,66 @@ static bool gimbal_pitch_unfold_fun(gimbal_message_s *gimbal_message, quaternion
     return false;
 }
 
+static bool gimbal_pitch_init_fun(gimbal_message_s *gimbal_message, rm_massage_s *rm_massage, quaternions_struct_t Quater)
+{
+    gimbal_message->yaw.target_position = *gimbal_message->yaw.now_position;
+    gimbal_message->big_pitch.target_position = *gimbal_message->big_pitch.now_position;
+    gimbal_message->small_pitch.target_position = *gimbal_message->small_pitch.now_position;
+
+    rm_massage->rm_gimbal_target.rm_yaw_target   = 0.0f;
+    rm_massage->rm_gimbal_target.rm_pitch_target = 0.0f;
+    //上升斜坡
+    if (fabsf(Quater.roll) > 0.05f || fabsf(BIG_PITCH_NORMAL_POSITION - *gimbal_message->big_pitch.now_position) > 0.05f)
+    {
+        if (fabsf(Quater.roll) > 0.05f)
+        {
+            if (Quater.roll > 0.0f)
+            {
+                gimbal_message->small_pitch.target_position = *gimbal_message->small_pitch.now_position - 0.05f;
+                shortest_way_find(gimbal_message->small_pitch.now_position, &gimbal_message->small_pitch.target_position);
+            }
+            if (Quater.roll < 0.0f)
+            {
+                gimbal_message->small_pitch.target_position = *gimbal_message->small_pitch.now_position + 0.05f;
+                shortest_way_find(gimbal_message->small_pitch.now_position, &gimbal_message->small_pitch.target_position);
+            }
+        }
+        else
+        {
+            gimbal_message->small_pitch.target_position -= Quater.roll;
+        }
+
+        if (fabsf(BIG_PITCH_NORMAL_POSITION - *gimbal_message->big_pitch.now_position) > 0.05f)
+        {
+            if (BIG_PITCH_NORMAL_POSITION < *gimbal_message->big_pitch.now_position ||
+                (BIG_PITCH_NORMAL_POSITION - *gimbal_message->big_pitch.now_position) > M_PI)
+            {
+                gimbal_message->big_pitch.target_position -= 0.05f;
+                if (gimbal_message->big_pitch.target_position <= -M_PI)
+                    gimbal_message->big_pitch.target_position += 2*M_PI;
+                shortest_way_find(gimbal_message->big_pitch.now_position, &gimbal_message->big_pitch.target_position);
+            }
+            if (BIG_PITCH_NORMAL_POSITION > *gimbal_message->big_pitch.now_position &&
+                *gimbal_message->big_pitch.now_position > 0.0f)
+            {
+                gimbal_message->big_pitch.target_position += 0.05f;
+                if (gimbal_message->big_pitch.target_position >= M_PI)
+                    gimbal_message->big_pitch.target_position -= 2*M_PI;
+                shortest_way_find(gimbal_message->big_pitch.now_position, &gimbal_message->big_pitch.target_position);
+            }
+        }
+        else
+        {
+            gimbal_message->big_pitch.target_position = *gimbal_message->big_pitch.now_position;
+        }
+        gimbal_message->gimbal_init_state = false;
+        return false;
+    }
+
+    gimbal_message->gimbal_init_state = true;
+    return true;
+}
+
 /**
  * @brief pitch控制函数
  * @param gimbal_message
@@ -116,14 +178,13 @@ static bool gimbal_pitch_control_fun(gimbal_message_s *gimbal_message, rm_massag
                 gimbal_message->small_pitch.target_position = SMALL_PITCH_LIMIT_UP;
             if (gimbal_message->small_pitch.target_position < SMALL_PITCH_LIMIT_DOWN)
                 gimbal_message->small_pitch.target_position = SMALL_PITCH_LIMIT_DOWN;
-
             shortest_way_find(gimbal_message->yaw.now_position, &gimbal_message->yaw.target_position);
         }
     }
-    if (gimbal_message->gimbal_mode == GIMBAL_FOLD)     //折叠时yaw轴设置死区
+    if (gimbal_message->gimbal_mode == GIMBAL_FOLD)
     {
-        gimbal_pitch_fold_fun(gimbal_message, Quater);
-        gimbal_message->gimbal_fold_state = true;
+        if (gimbal_pitch_fold_fun(gimbal_message, Quater))
+            gimbal_message->gimbal_fold_state = true;
     }
     return true;
 }
@@ -168,21 +229,23 @@ static float gimbal_yaw_limit_fun(gimbal_message_s *gimbal_message)
  * @brief yaw控制函数
  * @param gimbal_message
  * @param Quater
- * @return
+ * @return 控制是否成功
  */
 static bool gimbal_yaw_control_fun(gimbal_message_s *gimbal_message, rm_massage_s *rm_massage, quaternions_struct_t Quater)
 {
     static float delta;
     delta = gimbal_wrap_pi_fun(rm_massage->rm_gimbal_target.rm_yaw_target - Quater.yaw);
+    if (fabsf(delta) < 0.001f)
+        delta = 0.0f;
 
     if (gimbal_message->gimbal_mode == GIMBAL_NORMAL)
     {
-        gimbal_message->yaw.target_position -= delta;
+        gimbal_message->yaw.target_position += delta * 0.002f;
         shortest_way_find(gimbal_message->yaw.now_position, &gimbal_message->yaw.target_position);
     }
     if (gimbal_message->gimbal_mode == GIMBAL_FOLD)
     {
-        gimbal_message->yaw.target_position -= delta;
+        gimbal_message->yaw.target_position += delta * 0.002f;
         shortest_way_find(gimbal_message->yaw.now_position, &gimbal_message->yaw.target_position);
         gimbal_yaw_limit_fun(gimbal_message);
     }
@@ -196,7 +259,8 @@ static bool gimbal_yaw_control_fun(gimbal_message_s *gimbal_message, rm_massage_
 void gimbal_motor_control_fun(DmMotorInstance_s *yaw_instance,
                               DmMotorInstance_s *big_pitch_instance,
                               RsMotorInstance_s *small_pitch_instance,
-                              gimbal_message_s *gimbal_message)
+                              gimbal_message_s *gimbal_message,
+                              quaternions_struct_t Quater)
 {
     //yaw轴
         if (gimbal_message->yaw.gimbal_motor_state == 0)
@@ -233,7 +297,6 @@ void gimbal_motor_control_fun(DmMotorInstance_s *yaw_instance,
                 Motor_Dm_Control(big_pitch_instance, gimbal_message->big_pitch.target_position);
                 Motor_Dm_Mit_Control(big_pitch_instance, 0.0f, 0.0f, big_pitch_instance->output);
             }
-
         }
         Motor_Dm_Transmit(big_pitch_instance);
         //小pitch轴
@@ -250,6 +313,9 @@ void gimbal_motor_control_fun(DmMotorInstance_s *yaw_instance,
             else
             {
                 Motor_RS_Control(small_pitch_instance, gimbal_message->small_pitch.target_position);
+                small_pitch_instance->output += SMALL_PITCH_GRAVITY_OFFSET * cosf(Quater.roll);
+                if (Quater.roll > 1.6f)
+                    small_pitch_instance->output = 0.0f;
                 Motor_RS_Mit_Control(small_pitch_instance, 0.0f, 0.0f, 0.0f, 0.0f, small_pitch_instance->output);
             }
         }
@@ -261,6 +327,7 @@ void gimbal_motor_control_fun(DmMotorInstance_s *yaw_instance,
  * @param 云台数据
  * @param 遥控器数据
  * @return 云台接收数据是否正常
+ * @note 换算出的目标为电机编码器值
  */
 bool gimbal_fun(gimbal_message_s *gimbal_message, rm_massage_s *rm_massage, quaternions_struct_t Quater)
 {
@@ -276,12 +343,14 @@ bool gimbal_fun(gimbal_message_s *gimbal_message, rm_massage_s *rm_massage, quat
         gimbal_message->yaw.gimbal_motor_state = 0U;
         gimbal_message->big_pitch.gimbal_motor_state = 0U;
         gimbal_message->small_pitch.gimbal_motor_state = 0U;
+
         gimbal_message->gimbal_init_state = false;
-        gimbal_message->gimbal_fold_state = true;
-        rm_massage->rm_gimbal_target.rm_yaw_target   = Quater.yaw;
-        rm_massage->rm_gimbal_target.rm_pitch_target = Quater.roll;
+        gimbal_message->gimbal_fold_state = false;
+
+        rm_massage->rm_gimbal_target.rm_yaw_target   = 0.0f;
+        rm_massage->rm_gimbal_target.rm_pitch_target = 0.0f;
     }
-    
+
     if (gimbal_message->gimbal_mode != GIMBAL_DISABLE)
     {
         gimbal_message->yaw.gimbal_motor_state = 1U;
@@ -295,60 +364,7 @@ bool gimbal_fun(gimbal_message_s *gimbal_message, rm_massage_s *rm_massage, quat
         }
         else if (!gimbal_message->gimbal_init_state)  //当云台已使能但未初始化时：进行初始化，并在初始化完成后置初始化标志为ture
         {
-            gimbal_message->yaw.target_position = *gimbal_message->yaw.now_position;
-            gimbal_message->big_pitch.target_position = *gimbal_message->big_pitch.now_position;
-            gimbal_message->small_pitch.target_position = *gimbal_message->small_pitch.now_position;
-            rm_massage->rm_gimbal_target.rm_yaw_target   = Quater.yaw;
-            rm_massage->rm_gimbal_target.rm_pitch_target = Quater.roll;
-            //上升斜坡
-            if (fabsf(Quater.roll) > 0.005f || fabsf(BIG_PITCH_NORMAL_POSITION - *gimbal_message->big_pitch.now_position) > 0.005f)
-            {
-                if (fabsf(Quater.roll) > 0.01f)
-                {
-                    if (Quater.roll > 0.0f)
-                    {
-                        gimbal_message->small_pitch.target_position -= 0.1f;
-                        shortest_way_find(gimbal_message->small_pitch.now_position, &gimbal_message->small_pitch.target_position);
-                    }
-                    if (Quater.roll < 0.0f)
-                    {
-                        gimbal_message->small_pitch.target_position += 0.1f;
-                        shortest_way_find(gimbal_message->small_pitch.now_position, &gimbal_message->small_pitch.target_position);
-                    }
-                }
-                else
-                {
-                    gimbal_message->small_pitch.target_position = *gimbal_message->small_pitch.now_position;
-                }
-                if (fabsf(BIG_PITCH_NORMAL_POSITION - *gimbal_message->big_pitch.now_position) > 0.01f)
-                {
-                    if (BIG_PITCH_NORMAL_POSITION < *gimbal_message->big_pitch.now_position ||
-                        (BIG_PITCH_NORMAL_POSITION - *gimbal_message->big_pitch.now_position) > M_PI)
-                    {
-                        gimbal_message->big_pitch.target_position -= 0.1f;
-                        if (gimbal_message->big_pitch.target_position <= -M_PI)
-                            gimbal_message->big_pitch.target_position += 2*M_PI;
-                        shortest_way_find(gimbal_message->big_pitch.now_position, &gimbal_message->big_pitch.target_position);
-                    }
-                    if (BIG_PITCH_NORMAL_POSITION > *gimbal_message->big_pitch.now_position &&
-                        *gimbal_message->big_pitch.now_position > 0.0f)
-                    {
-                        gimbal_message->big_pitch.target_position += 0.1f;
-                        if (gimbal_message->big_pitch.target_position >= M_PI)
-                            gimbal_message->big_pitch.target_position -= 2*M_PI;
-                        shortest_way_find(gimbal_message->big_pitch.now_position, &gimbal_message->big_pitch.target_position);
-                    }
-                }
-                else
-                {
-                    gimbal_message->big_pitch.target_position = *gimbal_message->big_pitch.now_position;
-                }
-                gimbal_message->gimbal_init_state = false;
-            }
-            else
-            {
-                gimbal_message->gimbal_init_state = true;
-            }
+            gimbal_pitch_init_fun(gimbal_message, rm_massage, Quater);
         }
     }
     //上时刻位置记录

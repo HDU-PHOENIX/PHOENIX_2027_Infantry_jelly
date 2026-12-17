@@ -1,6 +1,6 @@
 //
 // Created by 朱泽超 on 2026/12/5.
-// 控制层
+// 目标层
 //
 
 #include "RemoteCon.h"
@@ -27,6 +27,11 @@ rm_massage_s *rm_register_fun(Et08aInstance_s *et08a_instance)
     rm_massage.ld = &et08a_instance->ld;
     rm_massage.rd = &et08a_instance->rd;
 
+    rm_massage.rm_chassis_target.rm_vx_target = 0.0f;
+    rm_massage.rm_chassis_target.rm_vy_target = 0.0f;
+    rm_massage.rm_gimbal_target.rm_pitch_target = 0.0f;
+    rm_massage.rm_gimbal_target.rm_yaw_target = 0.0f;
+
     return &rm_massage;
 }
 
@@ -38,9 +43,15 @@ rm_massage_s *rm_gimbal_target_fun(rm_massage_s *rm_massage)
     rm_massage->rm_gimbal_target.rm_yaw_target += (abs(*rm_massage->rx) - 100) < 0 ? 0.0f :
                                                  (*rm_massage->rx > 0 ? (float)(*rm_massage->rx - 100) : (float)(*rm_massage->rx + 100))
                                                  * ET08A_GIMBAL_SENSITIVITY;
+    rm_massage->rm_gimbal_target.rm_yaw_target = fmodf(rm_massage->rm_gimbal_target.rm_yaw_target + (float)M_PI, (float)(2 * M_PI)) - (float)M_PI;
+
     rm_massage->rm_gimbal_target.rm_pitch_target += (abs(*rm_massage->ry) - 100) < 0 ? 0.0f :
                                                    (*rm_massage->ry > 0 ? (float)(*rm_massage->ry - 100) : (float)(*rm_massage->ry + 100))
                                                    * ET08A_GIMBAL_SENSITIVITY;
+    if (rm_massage->rm_gimbal_target.rm_pitch_target > REMOTE_PITCH_LIMIT_UP)
+        rm_massage->rm_gimbal_target.rm_pitch_target = REMOTE_PITCH_LIMIT_UP;
+    if (rm_massage->rm_gimbal_target.rm_pitch_target < REMOTE_PITCH_LIMIT_DOWN)
+        rm_massage->rm_gimbal_target.rm_pitch_target = REMOTE_PITCH_LIMIT_DOWN;
     return rm_massage;
 }
 

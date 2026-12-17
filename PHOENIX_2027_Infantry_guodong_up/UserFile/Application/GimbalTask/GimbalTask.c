@@ -1,5 +1,6 @@
 //
 // Created by 朱泽超 on 2026/11/8.
+// 控制层
 //
 
 #include "GimbalTask.h"
@@ -94,14 +95,14 @@ static RsMotorInitConfig_s small_pitch_config = {
     },
     .control_mode = RS_POSITION,
     .velocity_pid_config = {
-        .kp = 2.0f,
-        .ki = 0.05f,
+        .kp = 1.0f,
+        .ki = 0.0f,
         .kd = 0.0f,
-        .i_max = 3.0f,
+        .i_max = 2.5f,
         .out_max = 5.5f
     },
     .angle_pid_config = {
-        .kp = 12.0f,
+        .kp = 8.0f,
         .ki = 0.0f,
         .kd = 0.0f,
         .i_max = 0.0f,
@@ -173,12 +174,14 @@ void GimbalTask(void const * argument)
         //
         gimbal_fun(gimbal_message, rm_massage, Quater); //得到目标值
         //***** 电机控制 *****//
-        gimbal_motor_control_fun(yaw_instance, big_pitch_instance, small_pitch_instance, gimbal_message);
+        gimbal_motor_control_fun(yaw_instance, big_pitch_instance, small_pitch_instance, gimbal_message, Quater);
         //***** 底盘控制（发给下板） *****//
         if (up_instance != NULL && up_instance->up_com_instance != NULL && rm_massage != NULL)
         {
             up_instance->up_com_instance->RobotState = ROBOT_ALIVE;   // 本板存活，下板据此判断上板在线
             up_instance->up_com_instance->ChassisMode = chassis_mode_fun(rm_massage);
+            if (!gimbal_message->gimbal_init_state)
+                up_instance->up_com_instance->ChassisMode = COM_CHASSIS_DISABLE;
 
             up_instance->up_com_instance->vx = rm_massage->rm_chassis_target.rm_vx_target;
             up_instance->up_com_instance->vy = rm_massage->rm_chassis_target.rm_vy_target;

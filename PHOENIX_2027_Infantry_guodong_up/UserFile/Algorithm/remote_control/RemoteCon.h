@@ -13,9 +13,15 @@
 #include "dev_et08a.h"
 #include "BoardCom.h"
 
+#ifndef M_PI
+#define M_PI 3.1415926f
+#endif
 //遥控器灵敏度
-#define ET08A_GIMBAL_SENSITIVITY (0.02f/560.0f)
+#define ET08A_GIMBAL_SENSITIVITY (0.015f/560.0f)
 #define ET08A_CHASSIS_SENSITIVITY (6.0f/560.0f)
+//pitch限位
+#define REMOTE_PITCH_LIMIT_UP 0.628f
+#define REMOTE_PITCH_LIMIT_DOWN -0.628f
 
 //
 typedef struct
